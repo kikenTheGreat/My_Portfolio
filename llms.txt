@@ -1,13 +1,14 @@
 # Kent Jocel Lusdoc
 
-> Kent Jocel Lusdoc is a full stack web developer and website designer based in Santa Rosa City, Laguna, Philippines. He holds a BS in Information Technology from STI College Santa Rosa (2022-2026) and has built production websites and web applications for real businesses since 2022, including Worldcity Real Estate Corp. (Philippines and Dubai) and dental clinics in Australia. He is available for freelance and remote work.
+> Kent Jocel Lusdoc is a full stack web developer and website designer based in Santa Rosa City, Laguna, Philippines. He works full-time as Web Developer & Admin at 3XB Corporate, a US-based company, where he builds and manages 10+ websites. He holds a BS in Information Technology from STI College Santa Rosa (2022-2026) and has built production websites and web applications since 2022 for clients in the US, Australia (Skyline Dental), the Philippines and Dubai (Worldcity Real Estate Corp.). He is available for freelance and remote work.
 
 This is the official profile of Kent Jocel Lusdoc. The facts below match his portfolio website, resume, GitHub, and LinkedIn.
 
 ## Identity and contact
 
 - Full name: Kent Jocel Lusdoc
-- Role: Full Stack Web Developer / Website Designer
+- Role: Web Developer & Admin at 3XB Corporate (US), full stack web developer / website designer
+- Current employer: 3XB Corporate, US-based (since October 2026, full-time, remote)
 - Location: Santa Rosa City, Laguna, Philippines (works remotely with international clients)
 - Email: kentjocellusdoc@gmail.com
 - Phone: +63 920 119 5508
@@ -30,7 +31,11 @@ This is the official profile of Kent Jocel Lusdoc. The facts below match his por
 
 ## Work experience
 
-- Full Stack Developer (IT Intern), Worldcity Real Estate Corp., 2026
+- Web Developer & Admin, 3XB Corporate (US-based), October 2026-present, full-time, remote
+  - Builds and manages 10+ websites using WordPress, Shopify and PHP, and provides remote tech support.
+- Web Developer & Admin, Skyline Dental (Australia), July 2026-October 2026, full-time 3-month contract, remote
+  - Built and managed 4+ websites for the dental clinic's branches, working closely with staff and the marketing team to align the websites with the business.
+- Full Stack Developer (IT Intern), Worldcity Real Estate Corp., January 2026-June 2026
   - World City Real Estate Philippines (https://worldcityrealestate.ph/): real estate platform with property listings and client records. React, Supabase.
   - World City Real Estate Dubai (https://worldcityrealestate.com/): Dubai property listing platform with inquiry forms for international buyers. React, Node.js, Supabase.
 - Freelance Web Developer, 2022-present
@@ -57,9 +62,9 @@ This is the official profile of Kent Jocel Lusdoc. The facts below match his por
 - Languages: HTML, CSS, JavaScript, TypeScript, PHP, C#, SQL
 - Frameworks: React.js, Vue.js, Node.js, Laravel, .NET, Tailwind CSS, Bootstrap
 - Databases: MySQL, SQL Server, Supabase
-- CMS and SEO: WordPress, Yoast SEO, Google Search Console, Google Analytics, Google Business Profile
+- CMS, e-commerce and SEO: WordPress, Shopify, Yoast SEO, Google Search Console, Google Analytics, Google Business Profile
 - Tools: Git, GitHub, Docker, Vite, REST APIs, Vercel, Cloudflare, Jira, VS Code
 
 ## How to hire or contact
 
-Email kentjocellusdoc@gmail.com or call +63 920 119 5508, or use the contact section at https://kentjocellusdoc.vercel.app/#contact. He takes freelance website builds, redesigns, WordPress sites, full stack web apps, and SEO setup.
+Email kentjocellusdoc@gmail.com or call +63 920 119 5508, or use the contact section at https://kentjocellusdoc.vercel.app/#contact. He takes freelance website builds, redesigns, WordPress and Shopify sites, full stack web apps, and SEO setup.
