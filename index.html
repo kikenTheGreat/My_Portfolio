@@ -3120,6 +3120,164 @@
         border-top: 1px solid rgba(255, 255, 255, 0.14);
       }
     }
+
+    /* ============================================
+       NAVBAR restyle: serif monogram, letter-spaced caps,
+       underline for active link, outlined theme pill
+    ============================================ */
+    #navbar {
+      --serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+      --line: color-mix(in srgb, var(--text-primary) 12%, transparent);
+      --line-strong: color-mix(in srgb, var(--text-primary) 38%, transparent);
+      background-color: color-mix(in srgb, var(--bg-dark) 82%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+
+    #navbar .nav-container {
+      max-width: 1280px;
+      height: 68px;
+    }
+
+    #navbar .logo {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.75rem;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+    }
+
+    #navbar .nav-menu {
+      gap: clamp(0.25rem, 1.5vw, 1rem);
+    }
+
+    #navbar .nav-menu a {
+      position: relative;
+      padding: 0.5rem 0.6rem;
+      border-radius: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--serif);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    #navbar .nav-menu a::after {
+      content: "";
+      position: absolute;
+      left: 0.6rem;
+      right: 0.6rem;
+      bottom: 0.45rem;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    #navbar .nav-menu a:hover,
+    #navbar .nav-menu a.active {
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    #navbar .nav-menu a:hover::after,
+    #navbar .nav-menu a.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Theme toggle: outlined pill, serif caps */
+    #navbar .theme-toggle-btn {
+      height: 44px;
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--line-strong);
+      transition: border-color 0.25s ease;
+    }
+
+    #navbar .theme-toggle-btn:hover {
+      border-color: var(--text-primary);
+    }
+
+    #navbar .theme-toggle-btn .toggle-text {
+      font-family: var(--serif);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding-left: 44px;
+      padding-right: 12px;
+    }
+
+    body.light-mode #navbar .theme-toggle-btn .toggle-text {
+      padding-left: 12px;
+      padding-right: 0;
+    }
+
+    #navbar .theme-toggle-btn .toggle-knob {
+      width: 34px;
+      height: 34px;
+      background: var(--text-primary);
+      color: var(--bg-dark);
+      box-shadow: none;
+    }
+
+    #navbar .mobile-menu-btn {
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+    }
+
+    #navbar .mobile-menu-btn:hover {
+      border-color: var(--text-primary);
+    }
+
+    #navbar .mobile-menu {
+      border-top: 1px solid var(--line);
+      background: transparent;
+    }
+
+    #navbar .mobile-menu a {
+      border-radius: 0;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    #navbar .mobile-menu a:last-child {
+      border-bottom: 0;
+    }
+
+    #navbar .mobile-menu a:hover {
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    /* Sticky navigation: stick the whole <header> (the nav inside it can only
+       stick within its parent), and use overflow-x: clip on body because
+       overflow-x: hidden turns body into a scroll box and breaks sticky. */
+    body {
+      overflow-x: clip;
+    }
+
+    body > header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    #navbar {
+      position: relative;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #navbar.scrolled {
+      background-color: color-mix(in srgb, var(--bg-dark) 92%, transparent);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
   </style>
 </head>
 
@@ -3157,7 +3315,7 @@
     <div class="mobile-menu" id="mobileMenu">
       <a href="#home">Home</a>
       <a href="#about">Experience</a>
-      <a href="#features">Features</a>
+      <a href="#features">Tech Stack</a>
       <a href="#portfolio">Portfolio</a>
       <a href="#contact">Contact</a>
     </div>
@@ -4273,6 +4431,16 @@ $ _</pre>
         });
       });
     }
+  </script>
+  <script>
+    // Add a soft shadow to the sticky navbar once the page is scrolled
+    (function () {
+      var nav = document.getElementById('navbar');
+      if (!nav) return;
+      var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
   </script>
 </body>
 
