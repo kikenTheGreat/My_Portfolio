@@ -41,7 +41,7 @@ This is the official profile of Kent Jocel Lusdoc. The facts below match his por
 - Freelance Web Developer, 2022-present
   - Helms & White Dental, Australia (https://helmsandwhite.com.au/): WordPress dental website with treatments, dentists, payment options and booking calls to action.
   - Dilleen Dental, Australia (https://dilleendental.com.au/): WordPress dental website with services, team and online booking.
-  - Car rental platform (https://car-rental-eight-lime.vercel.app/): vehicle listings and online booking. PHP, MySQL.
+  - RentCar, a car rental platform (https://car-rental-eight-lime.vercel.app/): vehicle listings and online booking. PHP, MySQL.
 
 ## Selected live projects
 
@@ -52,7 +52,7 @@ This is the official profile of Kent Jocel Lusdoc. The facts below match his por
 - Acclaim Dental redesign: https://acclaim-redesign.vercel.app/
 - Coral Coast Dental: https://coral-coast-mu.vercel.app/
 - Wedding invitation website: https://marbs-and-donnas-wedding-invitation.vercel.app/
-- Wedding photo sharing app "Capture the Memories": https://event-photos-pied.vercel.app/
+- Wedding Vault, a wedding photo and video sharing app: https://event-photos-pied.vercel.app/
 - Mini Telegram daily task app: https://mini-telegram-app-v1.vercel.app/
 - Library Management System (source): https://github.com/kikenTheGreat/Library-Final
 - Horror game (source): https://github.com/kikenTheGreat/HorrorGAME

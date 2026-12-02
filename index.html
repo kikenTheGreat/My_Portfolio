@@ -471,7 +471,7 @@
           "position": 12,
           "item": {
             "@type": "SoftwareApplication",
-            "name": "Capture the Memories (Wedding Vault)",
+            "name": "Wedding Vault: Photo & Video Sharing",
             "url": "https://event-photos-pied.vercel.app/",
             "image": "https://kentjocellusdoc.vercel.app/event-photos123.png",
             "description": "Web app that lets couples and guests upload photos, videos and audio from a wedding to keep every memory in one place.",
@@ -3850,39 +3850,13 @@ $ _</pre>
     <div class="portfolio-filters">
       <button class="filter-btn active" data-filter="all" onclick="filterProjects('all', this)">All</button>
       <button class="filter-btn" data-filter="client" onclick="filterProjects('client', this)">Corporate Works</button>
-      <button class="filter-btn" data-filter="personal" onclick="filterProjects('personal', this)">Freelance
-        Projects</button>
+      <button class="filter-btn" data-filter="personal" onclick="filterProjects('personal', this)">Personal &amp; Freelance</button>
       <button class="filter-btn" data-filter="achievement"
         onclick="filterProjects('achievement', this)">Achievements</button>
     </div>
 
     <!-- [FIX 6] auto-fill responsive grid -->
     <div class="portfolio-grid">
-
-      <!-- Rent Car -->
-      <div class="project-card highlighted-project" data-category="personal">
-        <div class="project-image">
-          <img src="rentcar.webp" alt="Website For Couple Wedding" loading="lazy">
-          <div class="project-category">Highlighted</div>
-        </div>
-        <div class="project-info">
-          <span class="highlight-pill"><i class="fas fa-star"></i> Featured</span>
-          <h3>Website For Car Renting Business</h3>
-          <p>A car rental website — a fully functional platform for browsing available vehicles, checking details, and
-            booking rentals online with a smooth and user-friendly experience.</p>
-          <div class="project-tags">
-            <span class="project-tag">HTML/CSS</span>
-            <span class="project-tag">Bootstrap</span>
-            <span class="project-tag">JavaScript</span>
-            <span class="project-tag">PHP</span>
-            <span class="project-tag">MySQL</span>
-            <a href="https://car-rental-eight-lime.vercel.app/" target="_blank" class="project-link">
-              <i class="fas fa-up-right-from-square"></i> Visit Website
-            </a>
-          </div>
-        </div>
-      </div>
-
 
       <!-- World City Real Estate Dubai -->
       <div class="project-card highlighted-project" data-category="client">
@@ -3932,33 +3906,6 @@ $ _</pre>
         </div>
       </div>
 
-      <!-- Coral Coast Dental -->
-        <div class="project-card highlighted-project" data-category="personal">
-          <div class="project-image">
-            <img src="coralcoast.webp" alt="Coral Coast Dental" loading="lazy">
-            <div class="project-category">In Progress</div>
-          </div>
-          <div class="project-info">
-            <span class="highlight-pill"><i class="fas fa-star"></i> Featured</span>
-            <h3>Coral Coast Dental</h3>
-            <p>Website for a Bargara dental practice — an animated, responsive site highlighting services, dentists,
-              and easy booking. Currently in progress.</p>
-            <div class="project-tags">
-              <span class="project-tag">HTML/CSS</span>
-              <span class="project-tag">JavaScript</span>
-              <span class="project-tag">GSAP</span>
-              <span class="project-tag">PHP</span>
-              <span class="project-tag">MySQL</span>
-              <span class="project-tag">Rank Math</span>
-              <a href="https://coral-coast-mu.vercel.app/" target="_blank" class="project-link">
-                <i class="fas fa-up-right-from-square"></i> Visit Website
-              </a>
-            </div>
-          </div>
-        </div>
-
-     
-
       <!-- Dilleen Dental -->
         <div class="project-card highlighted-project" data-category="personal">
           <div class="project-image">
@@ -3984,7 +3931,57 @@ $ _</pre>
           </div>
         </div>
 
-        <!-- Helms & White Dental -->
+      <!-- DERM AI -->
+        <div class="project-card highlighted-project" data-category="personal">
+          <div class="project-image">
+            <img src="derm_logo.png" alt="DERM AI" loading="lazy">
+            <div class="project-category">AI App</div>
+          </div>
+          <div class="project-info">
+            <span class="highlight-pill"><i class="fas fa-star"></i> Featured</span>
+            <h3>DERM AI</h3>
+            <p>Derm AI — AI-powered skin analysis app, letting users photograph skin conditions and receive instant
+              diagnostic suggestions — built to make dermatological insight accessible to everyone.</p>
+            <div class="project-tags">
+              <span class="project-tag">Python (Fast API)</span>
+              <span class="project-tag">Android Studio (Convert)</span>
+              <span class="project-tag">Vanilla JS</span>
+              <span class="project-tag">Tailwind</span>
+              <span class="project-tag">ML Model (Tensor Flow)</span>
+              <span class="project-tag">Supabase</span>
+              <span class="project-tag">GradCAM</span>
+              <button onclick="openDermCarousel()" class="project-link" style="background:none; cursor:pointer;">
+                <i class="fas fa-image"></i> View Image
+              </button>
+            </div>
+          </div>
+        </div>
+
+      <!-- Rent Car -->
+      <div class="project-card highlighted-project" data-category="personal">
+        <div class="project-image">
+          <img src="rentcar.webp" alt="RentCar car rental platform" loading="lazy">
+          <div class="project-category">Highlighted</div>
+        </div>
+        <div class="project-info">
+          <span class="highlight-pill"><i class="fas fa-star"></i> Featured</span>
+          <h3>RentCar: Car Rental Platform</h3>
+          <p>A car rental website — a fully functional platform for browsing available vehicles, checking details, and
+            booking rentals online with a smooth and user-friendly experience.</p>
+          <div class="project-tags">
+            <span class="project-tag">HTML/CSS</span>
+            <span class="project-tag">Bootstrap</span>
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">PHP</span>
+            <span class="project-tag">MySQL</span>
+            <a href="https://car-rental-eight-lime.vercel.app/" target="_blank" class="project-link">
+              <i class="fas fa-up-right-from-square"></i> Visit Website
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Helms & White Dental -->
         <div class="project-card highlighted-project" data-category="personal">
           <div class="project-image">
             <img src="helmsandwhite.webp" alt="Helms &amp; White Dental" loading="lazy">
@@ -4009,8 +4006,6 @@ $ _</pre>
           </div>
         </div>
 
-     
-
       <!-- Show More Button -->
       <div class="show-more-wrapper" id="showMoreWrapper">
         <button class="btn-show-more" id="showMoreBtn" onclick="toggleMoreProjects()">
@@ -4021,33 +4016,6 @@ $ _</pre>
 
       <!-- Hidden projects -->
       <div id="more-projects" class="hidden">
-
-        
-
-        <!-- Acclaim Dental -->
-        <div class="project-card" data-category="personal">
-          <div class="project-image">
-            <img src="acclaim.webp" alt="Acclaim Dental" loading="lazy">
-            <div class="project-category">Web Site</div>
-          </div>
-          <div class="project-info">
-            <h3>Acclaim Dental Redesign</h3>
-            <p>A redesign of a family dental clinic website — a modern layout with services, dentists, opening hours,
-              and appointment booking front and centre.</p>
-            <div class="project-tags">
-              <span class="project-tag">HTML/CSS</span>
-              <span class="project-tag">JavaScript</span>
-              <span class="project-tag">WordPress</span>
-              <span class="project-tag">Elementor</span>
-              <span class="project-tag">PHP</span>
-              <span class="project-tag">MySQL</span>
-              <span class="project-tag">Rank Math</span>
-              <a href="https://acclaim-redesign.vercel.app/" target="_blank" class="project-link">
-                <i class="fas fa-up-right-from-square"></i> Visit Website
-              </a>
-            </div>
-          </div>
-        </div>
 
         <!-- World City Real Estate Ph -->
         <div class="project-card" data-category="client">
@@ -4072,52 +4040,7 @@ $ _</pre>
           </div>
         </div>
 
-      <!-- Wedding Website -->
-      <div class="project-card" data-category="personal">
-        <div class="project-image">
-          <img src="wedding-website.webp" alt="Website For Couple Wedding" loading="lazy">
-          <div class="project-category">Web Site</div>
-        </div>
-        <div class="project-info">
-          <h3>Website For Couple Wedding</h3>
-          <p>An animated wedding invitation website — a personalized digital experience for guests with event details,
-            RSVP, and a romantic visual theme.</p>
-          <div class="project-tags">
-            <span class="project-tag">HTML/CSS</span>
-            <span class="project-tag">JavaScript</span>
-            <span class="project-tag">PHP</span>
-            <span class="project-tag">MySQL</span>
-            <a href="https://marbs-and-donnas-wedding-invitation.vercel.app/" target="_blank" class="project-link">
-              <i class="fas fa-up-right-from-square"></i> Visit Website
-            </a>
-          </div>
-        </div>
-      </div>
-
-         <!-- MICHIGAN WEBSITE  -->
-      <div class="project-card" data-category="personal">
-        <div class="project-image">
-          <img src="MICHIGAN.webp" alt="MICHIGAN WEBSITE" loading="lazy">
-          <div class="project-category">Web Site</div>
-        </div>
-        <div class="project-info">
-          <h3>MICHIGAN WEBSITE</h3>
-          <p>Michigan home energy upgrade service connecting low-income families with state and utility
-            rebate programs — built to make insulation, furnace, and water heater fixes affordable.</p>
-          <div class="project-tags">
-            <span class="project-tag">React</span>
-            <span class="project-tag">Vite</span>
-            <span class="project-tag">TypeScript</span>
-            <span class="project-tag">Supabase</span>
-            <span class="project-tag">Tailwind</span>
-            <a href="https://painting-website-liart.vercel.app/" target="_blank" class="project-link">
-              <i class="fas fa-up-right-from-square"></i> Visit Website
-            </a>
-          </div>
-        </div>
-      </div>
-
-         <!-- World City Architect -->
+        <!-- World City Architect -->
       <div class="project-card" data-category="client">
         <div class="project-image">
           <img src="wcg-architect.webp" alt="World City Architect" loading="lazy">
@@ -4140,25 +4063,26 @@ $ _</pre>
         </div>
       </div>
 
-        <!-- Milyan Solar Power -->
-        <div class="project-card" data-category="personal">
+        <!-- WCG Consulting -->
+        <div class="project-card" data-category="client">
           <div class="project-image">
-            <img src="milyan.webp" alt="Milyan Solar Power" loading="lazy">
-            <div class="project-category">In Progress</div>
+            <img src="wcg-consulting.webp" alt="WCG Consulting" loading="lazy">
+            <div class="project-category">Enterprise</div>
           </div>
           <div class="project-info">
-            <h3>Milyan Solar Power</h3>
-            <p>Website for a Philippine solar retailer — showcasing solar packages, products, and quote requests for
-              homeowners looking to cut electricity bills. Currently in progress.</p>
+            <h3>WCG Consulting</h3>
+            <p>An enterprise consulting platform for World City Group — managing client inquiries, service offerings,
+              and
+              internal operations built with React and Supabase.</p>
             <div class="project-tags">
-              <span class="project-tag">Astro</span>
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">CSS</span>
               <span class="project-tag">Tailwind</span>
+              <span class="project-tag">React</span>
               <span class="project-tag">JavaScript</span>
-              <span class="project-tag">Laravel</span>
-              <span class="project-tag">MySQL</span>
-              <a href="https://milyan-website.vercel.app/" target="_blank" class="project-link">
-                <i class="fas fa-up-right-from-square"></i> Visit Website
-              </a>
+              <span class="project-tag">Node.js</span>
+              <span class="project-tag">Supabase</span>
+              <span class="project-link"><i class="fab fa-github"></i> For Publishing</span>
             </div>
           </div>
         </div>
@@ -4187,22 +4111,146 @@ $ _</pre>
           </div>
         </div>
 
-        <!-- Mini Telegram App -->
+        <!-- Acclaim Dental -->
         <div class="project-card" data-category="personal">
           <div class="project-image">
-            <img src="twix.webp" alt="Twix Project" loading="lazy">
-            <div class="project-category">Desktop</div>
+            <img src="acclaim.webp" alt="Acclaim Dental" loading="lazy">
+            <div class="project-category">Web Site</div>
           </div>
           <div class="project-info">
-            <h3>Mini Telegram App (Daily Task)</h3>
-            <p>A lightweight daily task manager built as a Telegram mini app — lets users add, track, and complete tasks
-              directly inside the chat interface.</p>
+            <h3>Acclaim Dental Redesign</h3>
+            <p>A redesign of a family dental clinic website — a modern layout with services, dentists, opening hours,
+              and appointment booking front and centre.</p>
             <div class="project-tags">
               <span class="project-tag">HTML/CSS</span>
               <span class="project-tag">JavaScript</span>
-              <span class="project-tag">PostgreSQL</span>
-              <a href="https://mini-telegram-app-v1.vercel.app/" target="_blank" class="project-link">
-                <i class="fab fa-github"></i> Visit Website
+              <span class="project-tag">WordPress</span>
+              <span class="project-tag">Elementor</span>
+              <span class="project-tag">PHP</span>
+              <span class="project-tag">MySQL</span>
+              <span class="project-tag">Rank Math</span>
+              <a href="https://acclaim-redesign.vercel.app/" target="_blank" class="project-link">
+                <i class="fas fa-up-right-from-square"></i> Visit Website
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Michigan Home Energy Upgrades -->
+      <div class="project-card" data-category="personal">
+        <div class="project-image">
+          <img src="MICHIGAN.webp" alt="Michigan Home Energy Upgrades website" loading="lazy">
+          <div class="project-category">Web Site</div>
+        </div>
+        <div class="project-info">
+          <h3>Michigan Home Energy Upgrades</h3>
+          <p>Michigan home energy upgrade service connecting low-income families with state and utility
+            rebate programs — built to make insulation, furnace, and water heater fixes affordable.</p>
+          <div class="project-tags">
+            <span class="project-tag">React</span>
+            <span class="project-tag">Vite</span>
+            <span class="project-tag">TypeScript</span>
+            <span class="project-tag">Supabase</span>
+            <span class="project-tag">Tailwind</span>
+            <a href="https://painting-website-liart.vercel.app/" target="_blank" class="project-link">
+              <i class="fas fa-up-right-from-square"></i> Visit Website
+            </a>
+          </div>
+        </div>
+      </div>
+
+        <!-- Wedding Invitation Website -->
+      <div class="project-card" data-category="personal">
+        <div class="project-image">
+          <img src="wedding-website.webp" alt="Wedding invitation website" loading="lazy">
+          <div class="project-category">Web Site</div>
+        </div>
+        <div class="project-info">
+          <h3>Wedding Invitation Website</h3>
+          <p>An animated wedding invitation website — a personalized digital experience for guests with event details,
+            RSVP, and a romantic visual theme.</p>
+          <div class="project-tags">
+            <span class="project-tag">HTML/CSS</span>
+            <span class="project-tag">JavaScript</span>
+            <span class="project-tag">PHP</span>
+            <span class="project-tag">MySQL</span>
+            <a href="https://marbs-and-donnas-wedding-invitation.vercel.app/" target="_blank" class="project-link">
+              <i class="fas fa-up-right-from-square"></i> Visit Website
+            </a>
+          </div>
+        </div>
+      </div>
+
+        <!-- Wedding Memories -->
+        <div class="project-card" data-category="personal">
+          <div class="project-image">
+            <img src="event-photos123.png" alt="Wedding Vault photo and video sharing app" loading="lazy">
+            <div class="project-category">Web App</div>
+          </div>
+          <div class="project-info">
+            <h3>Wedding Vault: Photo &amp; Video Sharing</h3>
+            <p>Wedding Vault — letting couples and guests upload photos, videos, and audio from the big day to preserve
+              every moment in one place — built to make wedding memory-keeping effortless for everyone.</p>
+            <div class="project-tags">
+              <span class="project-tag">HTML</span>
+              <span class="project-tag">CSS</span>
+              <span class="project-tag">Tailwind</span>
+              <span class="project-tag">React</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">Node.js</span>
+              <span class="project-tag">Supabase</span>
+              <button onclick="openWeddingCarousel()" class="project-link" style="background:none; cursor:pointer;">
+                <i class="fas fa-image"></i> View Image
+              </button>
+              <a href="https://event-photos-pied.vercel.app/" target="_blank" class="project-link">
+                <i class="fas fa-up-right-from-square"></i> Visit Website
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coral Coast Dental -->
+        <div class="project-card" data-category="personal">
+          <div class="project-image">
+            <img src="coralcoast.webp" alt="Coral Coast Dental" loading="lazy">
+            <div class="project-category">In Progress</div>
+          </div>
+          <div class="project-info">
+            <h3>Coral Coast Dental</h3>
+            <p>Website for a Bargara dental practice — an animated, responsive site highlighting services, dentists,
+              and easy booking. Currently in progress.</p>
+            <div class="project-tags">
+              <span class="project-tag">HTML/CSS</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">GSAP</span>
+              <span class="project-tag">PHP</span>
+              <span class="project-tag">MySQL</span>
+              <span class="project-tag">Rank Math</span>
+              <a href="https://coral-coast-mu.vercel.app/" target="_blank" class="project-link">
+                <i class="fas fa-up-right-from-square"></i> Visit Website
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Milyan Solar Power -->
+        <div class="project-card" data-category="personal">
+          <div class="project-image">
+            <img src="milyan.webp" alt="Milyan Solar Power" loading="lazy">
+            <div class="project-category">In Progress</div>
+          </div>
+          <div class="project-info">
+            <h3>Milyan Solar Power</h3>
+            <p>Website for a Philippine solar retailer — showcasing solar packages, products, and quote requests for
+              homeowners looking to cut electricity bills. Currently in progress.</p>
+            <div class="project-tags">
+              <span class="project-tag">Astro</span>
+              <span class="project-tag">Tailwind</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">Laravel</span>
+              <span class="project-tag">MySQL</span>
+              <a href="https://milyan-website.vercel.app/" target="_blank" class="project-link">
+                <i class="fas fa-up-right-from-square"></i> Visit Website
               </a>
             </div>
           </div>
@@ -4230,6 +4278,27 @@ $ _</pre>
           </div>
         </div>
 
+        <!-- Mini Telegram App -->
+        <div class="project-card" data-category="personal">
+          <div class="project-image">
+            <img src="twix.webp" alt="Twix Project" loading="lazy">
+            <div class="project-category">Desktop</div>
+          </div>
+          <div class="project-info">
+            <h3>Mini Telegram App (Daily Task)</h3>
+            <p>A lightweight daily task manager built as a Telegram mini app — lets users add, track, and complete tasks
+              directly inside the chat interface.</p>
+            <div class="project-tags">
+              <span class="project-tag">HTML/CSS</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">PostgreSQL</span>
+              <a href="https://mini-telegram-app-v1.vercel.app/" target="_blank" class="project-link">
+                <i class="fab fa-github"></i> Visit Website
+              </a>
+            </div>
+          </div>
+        </div>
+
         <!-- Horror Game -->
         <div class="project-card" data-category="personal">
           <div class="project-image">
@@ -4247,83 +4316,6 @@ $ _</pre>
               <a href="https://github.com/kikenTheGreat/HorrorGAME" target="_blank" class="project-link">
                 <i class="fab fa-github"></i> View Project
               </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- DERM AI -->
-        <div class="project-card" data-category="personal">
-          <div class="project-image">
-            <img src="derm_logo.png" alt="DERM AI" loading="lazy">
-            <div class="project-category">AI App</div>
-          </div>
-          <div class="project-info">
-            <h3>DERM AI</h3>
-            <p>Derm AI — AI-powered skin analysis app, letting users photograph skin conditions and receive instant
-              diagnostic suggestions — built to make dermatological insight accessible to everyone.</p>
-            <div class="project-tags">
-              <span class="project-tag">Python (Fast API)</span>
-              <span class="project-tag">Android Studio (Convert)</span>
-              <span class="project-tag">Vanilla JS</span>
-              <span class="project-tag">Tailwind</span>
-              <span class="project-tag">ML Model (Tensor Flow)</span>
-              <span class="project-tag">Supabase</span>
-              <span class="project-tag">GradCAM</span>
-              <button onclick="openDermCarousel()" class="project-link" style="background:none; cursor:pointer;">
-                <i class="fas fa-image"></i> View Image
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Wedding Memories -->
-        <div class="project-card" data-category="personal">
-          <div class="project-image">
-            <img src="event-photos123.png" alt="Wedding Memories" loading="lazy">
-            <div class="project-category">Wedding Website</div>
-          </div>
-          <div class="project-info">
-            <h3>Capture the Memories!</h3>
-            <p>Wedding Vault — letting couples and guests upload photos, videos, and audio from the big day to preserve
-              every moment in one place — built to make wedding memory-keeping effortless for everyone.</p>
-            <div class="project-tags">
-              <span class="project-tag">HTML</span>
-              <span class="project-tag">CSS</span>
-              <span class="project-tag">Tailwind</span>
-              <span class="project-tag">React</span>
-              <span class="project-tag">JavaScript</span>
-              <span class="project-tag">Node.js</span>
-              <span class="project-tag">Supabase</span>
-              <button onclick="openWeddingCarousel()" class="project-link" style="background:none; cursor:pointer;">
-                <i class="fas fa-image"></i> View Image
-              </button>
-              <a href="https://event-photos-pied.vercel.app/" target="_blank" class="project-link">
-                <i class="fas fa-up-right-from-square"></i> Visit Website
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- WCG Consulting -->
-        <div class="project-card" data-category="client">
-          <div class="project-image">
-            <img src="wcg-consulting.webp" alt="WCG Consulting" loading="lazy">
-            <div class="project-category">Enterprise</div>
-          </div>
-          <div class="project-info">
-            <h3>WCG Consulting</h3>
-            <p>An enterprise consulting platform for World City Group — managing client inquiries, service offerings,
-              and
-              internal operations built with React and Supabase.</p>
-            <div class="project-tags">
-              <span class="project-tag">HTML</span>
-              <span class="project-tag">CSS</span>
-              <span class="project-tag">Tailwind</span>
-              <span class="project-tag">React</span>
-              <span class="project-tag">JavaScript</span>
-              <span class="project-tag">Node.js</span>
-              <span class="project-tag">Supabase</span>
-              <span class="project-link"><i class="fab fa-github"></i> For Publishing</span>
             </div>
           </div>
         </div>
@@ -4380,7 +4372,7 @@ $ _</pre>
         <div class="project-card" data-category="achievement certificate">
           <div class="project-image">
             <img src="Lusdoc_Hackaton (1).png" alt="IGNITE HACKathon 2025 Certificate" loading="lazy">
-            <div class="project-category">ACHIEVEMENT</div>
+            <div class="project-category">Achievement</div>
           </div>
           <div class="project-info">
             <h3>Certificate of Appreciation</h3>
