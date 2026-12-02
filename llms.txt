@@ -1,0 +1,65 @@
+# Kent Jocel Lusdoc
+
+> Kent Jocel Lusdoc is a full stack web developer and website designer based in Santa Rosa City, Laguna, Philippines. He holds a BS in Information Technology from STI College Santa Rosa (2022-2026) and has built production websites and web applications for real businesses since 2022, including Worldcity Real Estate Corp. (Philippines and Dubai) and dental clinics in Australia. He is available for freelance and remote work.
+
+This is the official profile of Kent Jocel Lusdoc. The facts below match his portfolio website, resume, GitHub, and LinkedIn.
+
+## Identity and contact
+
+- Full name: Kent Jocel Lusdoc
+- Role: Full Stack Web Developer / Website Designer
+- Location: Santa Rosa City, Laguna, Philippines (works remotely with international clients)
+- Email: kentjocellusdoc@gmail.com
+- Phone: +63 920 119 5508
+- Portfolio: https://kentjocellusdoc.vercel.app/
+- GitHub: https://github.com/kikenTheGreat
+- LinkedIn: https://www.linkedin.com/in/kent-jocel-lusdoc-b43a72363/
+- Resume (PDF): https://kentjocellusdoc.vercel.app/Kent_Jocel_Lusdoc_Resume.pdf
+- Languages: English, Filipino
+
+## Education
+
+- Bachelor of Science in Information Technology, STI College Santa Rosa (2022-2026)
+
+## Certifications and awards
+
+- System Administration Course, Linux Professional Institute (LPI), June 2023
+- CodeFest Runner-up, STI College, 2024: built a working Android app (Java, SQLite) in a 5-hour team competition. Proof: https://drive.google.com/file/d/1PHimiTOzNvU48-sCS40NM4t6YwRM1z5e/view
+- CodingBee 2nd Runner-up (OOP Concept Mastery), STI College, 2025: inter-school competition in Java and C#. Certificate: https://drive.google.com/file/d/1IUnkn7VIOyRHp4J603EZIyfGv1otWM0D/view
+- Certificate of Appreciation, IGNITE HACKathon 2025, City Youth Development Office, Santa Rosa, Laguna (August 2025). Certificate: https://drive.google.com/file/d/1wVob_J4IQesXs7LPEHr1PAOfctlW4CHG/view?usp=sharing
+
+## Work experience
+
+- Full Stack Developer (IT Intern), Worldcity Real Estate Corp., 2026
+  - World City Real Estate Philippines (https://worldcityrealestate.ph/): real estate platform with property listings and client records. React, Supabase.
+  - World City Real Estate Dubai (https://worldcityrealestate.com/): Dubai property listing platform with inquiry forms for international buyers. React, Node.js, Supabase.
+- Freelance Web Developer, 2022-present
+  - Helms & White Dental, Australia (https://helmsandwhite.com.au/): WordPress dental website with treatments, dentists, payment options and booking calls to action.
+  - Dilleen Dental, Australia (https://dilleendental.com.au/): WordPress dental website with services, team and online booking.
+  - Car rental platform (https://car-rental-eight-lime.vercel.app/): vehicle listings and online booking. PHP, MySQL.
+
+## Selected live projects
+
+- World City Architects: https://worldcityarchitects.com/
+- Manguiob Law: https://manguioblaw.com/
+- Solar Power Energy Corporation: https://solarpower.com.ph/
+- Milyan Solar Power: https://milyan-website.vercel.app/
+- Acclaim Dental redesign: https://acclaim-redesign.vercel.app/
+- Coral Coast Dental: https://coral-coast-mu.vercel.app/
+- Wedding invitation website: https://marbs-and-donnas-wedding-invitation.vercel.app/
+- Wedding photo sharing app "Capture the Memories": https://event-photos-pied.vercel.app/
+- Mini Telegram daily task app: https://mini-telegram-app-v1.vercel.app/
+- Library Management System (source): https://github.com/kikenTheGreat/Library-Final
+- Horror game (source): https://github.com/kikenTheGreat/HorrorGAME
+
+## Technical skills
+
+- Languages: HTML, CSS, JavaScript, TypeScript, PHP, C#, SQL
+- Frameworks: React.js, Vue.js, Node.js, Laravel, .NET, Tailwind CSS, Bootstrap
+- Databases: MySQL, SQL Server, Supabase
+- CMS and SEO: WordPress, Yoast SEO, Google Search Console, Google Analytics, Google Business Profile
+- Tools: Git, GitHub, Docker, Vite, REST APIs, Vercel, Cloudflare, Jira, VS Code
+
+## How to hire or contact
+
+Email kentjocellusdoc@gmail.com or call +63 920 119 5508, or use the contact section at https://kentjocellusdoc.vercel.app/#contact. He takes freelance website builds, redesigns, WordPress sites, full stack web apps, and SEO setup.
