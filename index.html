@@ -1163,7 +1163,7 @@
       padding: 0;
     }
 
-    .hs-stats li {
+    .hs-stats > li {
       display: flex;
       flex-direction: column;
       gap: 0.15rem;
@@ -1171,7 +1171,7 @@
       border-left: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    .hs-stats li:first-child {
+    .hs-stats > li:first-child {
       padding-left: 0;
       border-left: 0;
     }
@@ -1189,6 +1189,225 @@
       font-family: var(--serif);
       font-size: clamp(0.95rem, 1.2vw, 1.05rem);
       color: #d4d4d8;
+    }
+
+    /* "Years Exp" / "Websites" stats jump to their sections */
+    .hs-stat-link {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-height: 0;
+      min-width: 0;
+      color: inherit;
+      text-decoration: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .hs-stat-link span {
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.3);
+      text-underline-offset: 4px;
+      transition: text-decoration-color 0.2s ease;
+    }
+
+    .hs-stat-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .hs-stat-link:hover span {
+      text-decoration-color: #fafafa;
+    }
+
+    .hs-stat-link:focus-visible {
+      outline: 2px solid #fafafa;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    /* Keep jumped-to headings clear of the sticky navbar */
+    #experience,
+    #portfolio,
+    #about,
+    #features,
+    #contact {
+      scroll-margin-top: 84px;
+    }
+
+    /* "4 Countries" stat: hover (desktop) or tap (touch) to reveal flags */
+    .hs-countries {
+      position: relative;
+    }
+
+    .hs-countries-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0;
+      min-height: 0;
+      background: none;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .hs-countries-btn span i {
+      font-size: 0.6em;
+      margin-left: 0.25rem;
+      vertical-align: middle;
+      opacity: 0.7;
+      transition: transform 0.25s ease;
+    }
+
+    .hs-countries-btn:focus-visible {
+      outline: 2px solid #fafafa;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .hs-flags {
+      position: absolute;
+      top: calc(100% + 0.6rem);
+      left: clamp(1rem, 2vw, 1.6rem);
+      z-index: 20;
+      list-style: none;
+      margin: 0;
+      padding: 0.5rem;
+      display: grid;
+      gap: 0.15rem;
+      min-width: 190px;
+      background: rgba(18, 18, 18, 0.96);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      visibility: hidden;
+      /* Hidden state: clipped from the right, so it wipes in left -> right */
+      clip-path: inset(0 100% 0 0 round 12px);
+      transition: clip-path 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.5s;
+    }
+
+    .hs-flags li {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.4rem 0.55rem;
+      border-radius: 8px;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      color: #fafafa;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(-12px);
+      transition: opacity 0.3s ease, transform 0.35s ease, background 0.2s ease;
+    }
+
+    .hs-flags li:hover {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .hs-flags img {
+      width: 28px;
+      height: 20px;
+      object-fit: cover;
+      border-radius: 3px;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+      flex: none;
+    }
+
+    .hs-countries.open .hs-flags {
+      visibility: visible;
+      clip-path: inset(0 0 0 0 round 12px);
+      transition: clip-path 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
+    }
+
+    .hs-countries.open .hs-flags li {
+      opacity: 1;
+      transform: none;
+    }
+
+    .hs-countries.open .hs-countries-btn span i {
+      transform: rotate(-90deg);
+    }
+
+    @media (hover: hover) {
+      .hs-countries:hover .hs-flags {
+        visibility: visible;
+        clip-path: inset(0 0 0 0 round 12px);
+        transition: clip-path 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
+      }
+
+      .hs-countries:hover .hs-flags li {
+        opacity: 1;
+        transform: none;
+      }
+
+      .hs-countries:hover .hs-countries-btn span i {
+        transform: rotate(-90deg);
+      }
+    }
+
+    /* Stagger: each flag appears a moment after the one before it */
+    .hs-countries.open .hs-flags li:nth-child(2),
+    .hs-countries:hover .hs-flags li:nth-child(2) { transition-delay: 0.08s; }
+    .hs-countries.open .hs-flags li:nth-child(3),
+    .hs-countries:hover .hs-flags li:nth-child(3) { transition-delay: 0.16s; }
+    .hs-countries.open .hs-flags li:nth-child(4),
+    .hs-countries:hover .hs-flags li:nth-child(4) { transition-delay: 0.24s; }
+
+    /* Arrow points right (toward the flags) on larger screens */
+    .hs-countries-btn span i {
+      transform: rotate(-90deg);
+    }
+
+    /* Larger screens: one horizontal row, right beside "4 Countries" */
+    @media (min-width: 901px) {
+      .hs-flags {
+        top: 50%;
+        left: 100%;
+        transform: translateY(-50%);
+        grid-auto-flow: column;
+        min-width: 0;
+        gap: 0.25rem;
+        padding: 0.4rem;
+      }
+
+      .hs-flags li {
+        gap: 0.5rem;
+        padding: 0.4rem 0.7rem;
+      }
+
+      .hs-countries.open .hs-countries-btn span i,
+      .hs-countries:hover .hs-countries-btn span i {
+        transform: rotate(90deg);
+      }
+    }
+
+    /* Smaller screens: vertical list below, arrow points down */
+    @media (max-width: 900px) {
+      .hs-countries-btn span i {
+        transform: none;
+      }
+
+      .hs-countries.open .hs-countries-btn span i,
+      .hs-countries:hover .hs-countries-btn span i {
+        transform: rotate(180deg);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hs-flags {
+        left: auto;
+        right: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hs-flags,
+      .hs-flags li {
+        transition: none !important;
+      }
     }
 
     .hs-actions {
@@ -1493,7 +1712,7 @@
     }
 
     @media (max-width: 480px) {
-      .hs-stats li {
+      .hs-stats > li {
         padding-inline: 0.9rem;
       }
 
@@ -3407,9 +3626,19 @@
           eye for the small details.</p>
 
         <ul class="hs-stats">
-          <li><strong>4+</strong><span>Years Exp</span></li>
-          <li><strong>20+</strong><span>Websites</span></li>
-          <li><strong>4</strong><span>Countries</span></li>
+          <li><a class="hs-stat-link" href="#experience" aria-label="4+ years of experience, jump to work experience"><strong>4+</strong><span>Years Exp</span></a></li>
+          <li><a class="hs-stat-link" href="#portfolio" aria-label="20+ websites, jump to portfolio"><strong>20+</strong><span>Websites</span></a></li>
+          <li class="hs-countries">
+            <button type="button" class="hs-countries-btn" aria-expanded="false" aria-controls="hs-flags">
+              <strong>4</strong><span>Countries <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+            </button>
+            <ul class="hs-flags" id="hs-flags" aria-label="Countries I have worked with">
+              <li><img src="https://flagcdn.com/w40/us.png" srcset="https://flagcdn.com/w80/us.png 2x" width="28" height="20" alt="" loading="lazy" decoding="async">United States</li>
+              <li><img src="https://flagcdn.com/w40/au.png" srcset="https://flagcdn.com/w80/au.png 2x" width="28" height="20" alt="" loading="lazy" decoding="async">Australia</li>
+              <li><img src="https://flagcdn.com/w40/ph.png" srcset="https://flagcdn.com/w80/ph.png 2x" width="28" height="20" alt="" loading="lazy" decoding="async">Philippines</li>
+              <li><img src="https://flagcdn.com/w40/ae.png" srcset="https://flagcdn.com/w80/ae.png 2x" width="28" height="20" alt="" loading="lazy" decoding="async">UAE (Dubai)</li>
+            </ul>
+          </li>
         </ul>
 
         <div class="hs-actions">
@@ -3484,7 +3713,7 @@
           Developer &amp; Admin at 3XB Corporate managing 10+ websites. I build full stack apps with React, Vue, Laravel
           and .NET, plus WordPress, Shopify and SEO, for clients in the US, Australia, the Philippines and Dubai.</p>
 
-        <div class="about-block">
+        <div class="about-block" id="experience">
           <h3 class="about-title">Work Experience</h3>
           <div class="about-items">
             <div class="about-item">
@@ -4513,6 +4742,27 @@ $ _</pre>
       var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+    })();
+
+    // "4 Countries" stat: tap/click/keyboard toggles the flag list
+    (function () {
+      var item = document.querySelector('.hs-countries');
+      if (!item) return;
+      var btn = item.querySelector('.hs-countries-btn');
+      var setOpen = function (open) {
+        item.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setOpen(!item.classList.contains('open'));
+      });
+      document.addEventListener('click', function (e) {
+        if (!item.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOpen(false);
+      });
     })();
   </script>
 </body>
