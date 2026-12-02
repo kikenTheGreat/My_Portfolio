@@ -1429,6 +1429,46 @@
       pointer-events: none;
     }
 
+    /* Desktop: keep the whole hero (incl. buttons) inside the first screen */
+    @media (min-width: 901px) {
+      .hs-inner {
+        min-height: calc(100vh - 68px);
+        min-height: calc(100svh - 68px);
+        padding-block: clamp(1.5rem, 5vh, 4rem);
+      }
+
+      .hs-eyebrow {
+        margin-bottom: clamp(0.5rem, 2vh, 1.5rem);
+      }
+
+      .hs-title {
+        font-size: clamp(3rem, min(7.5vw, 12vh), 7rem);
+        margin-bottom: clamp(0.75rem, 2.2vh, 1.5rem);
+      }
+
+      .hs-lead {
+        margin-bottom: clamp(1rem, 3vh, 2.5rem);
+      }
+
+      .hs-stats {
+        margin-bottom: clamp(1rem, 3.5vh, 2.5rem);
+      }
+
+      .hs-visual {
+        --lw: min(600px, 40vw, 70vh);
+      }
+
+      .hs-lead {
+        font-size: clamp(1.05rem, min(1.4vw, 2.4vh), 1.25rem);
+        max-width: 36rem;
+      }
+
+      .hs-btn {
+        min-height: 60px;
+        font-size: 1.05rem;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .hs-laptop,
       .hs-btn {
