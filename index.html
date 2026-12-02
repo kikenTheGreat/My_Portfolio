@@ -1296,6 +1296,18 @@
       aspect-ratio: 16/9;
     }
 
+    .cert-banner {
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 25%, var(--bg-card)), var(--bg-card));
+    }
+
+    .cert-banner > i {
+      font-size: 4rem;
+      color: var(--text-primary);
+      opacity: 0.85;
+    }
+
     .project-image img {
       width: 100%;
       height: 100%;
@@ -1439,70 +1451,175 @@
     }
 
     /* ============================================
-       ABOUT & CREDENTIALS (GEO facts)
+       EXPERIENCE LIST
     ============================================ */
-    .about-facts {
+    .exp-section {
       max-width: 1100px;
       margin: 0 auto;
       padding: var(--space-2xl) var(--space-md) 0;
+      --mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
     }
 
-    .about-summary {
+    .exp-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .exp-label {
+      font-family: var(--mono);
+      font-size: var(--text-md);
+      font-weight: 400;
       color: var(--text-secondary);
-      font-size: var(--text-base);
-      line-height: 1.8;
-      max-width: 820px;
-      margin: 0 auto var(--space-lg);
-      text-align: center;
+      letter-spacing: 0;
+      margin: 0;
     }
 
-    .about-summary strong {
+    .exp-more {
+      font-family: var(--mono);
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .exp-more:hover {
       color: var(--text-primary);
     }
 
-    .facts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-      gap: var(--space-md);
+    .exp-list {
+      list-style: none;
+      margin: 0 0 var(--space-xl);
+      padding: 0;
+      border-top: 1px solid var(--border);
     }
 
-    .fact-card {
+    .exp-row {
+      display: grid;
+      grid-template-columns: minmax(8.5rem, 11rem) 1fr auto;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: 1.05rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-date {
+      font-family: var(--mono);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .exp-role {
+      font-size: var(--text-md);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .exp-org {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      text-align: right;
+    }
+
+    @media (max-width: 640px) {
+      .exp-row {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+      }
+
+      .exp-org {
+        text-align: left;
+      }
+    }
+
+    .contact-card {
+      margin-top: var(--space-lg);
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: var(--space-md);
     }
 
-    .fact-card h3 {
+    .contact-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: var(--space-md);
+    }
+
+    .contact-card-head h3 {
       font-size: var(--text-md);
-      margin-bottom: var(--space-xs);
       display: flex;
       align-items: center;
       gap: 0.5rem;
+      margin: 0;
     }
 
-    .fact-card h3 i {
+    .contact-card-head h3 i {
       color: var(--accent);
     }
 
-    .fact-card ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+    .contact-tiles {
       display: grid;
-      gap: 0.55rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 0.75rem;
     }
 
-    .fact-card li {
-      color: var(--text-secondary);
-      font-size: var(--text-sm);
-      line-height: 1.6;
-    }
-
-    .fact-card a {
+    .contact-tile {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
       color: var(--text-primary);
-      text-decoration: underline;
-      text-underline-offset: 2px;
+      text-decoration: none;
+      min-width: 0;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    a.contact-tile:hover {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 6%, transparent);
+      transform: translateY(-2px);
+    }
+
+    .tile-icon {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+    }
+
+    .tile-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .tile-label {
+      font-family: var(--mono);
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .tile-value {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      overflow-wrap: anywhere;
     }
 
     /* ============================================
@@ -1893,7 +2010,7 @@
         <li><a href="#home" class="active">Home</a></li>
         <li><a href="#features">Tech Stack</a></li>
         <li><a href="#portfolio">Portfolio</a></li>
-        <li><a href="#about">About</a></li>
+        <li><a href="#about">Experience</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
@@ -1918,7 +2035,7 @@
       <a href="#home">Home</a>
       <a href="#features">Features</a>
       <a href="#portfolio">Portfolio</a>
-      <a href="#about">About</a>
+      <a href="#about">Experience</a>
       <a href="#contact">Contact</a>
     </div>
     </nav>
@@ -2049,6 +2166,8 @@
         Projects</button>
       <button class="filter-btn" data-filter="achievement"
         onclick="filterProjects('achievement', this)">Achievements</button>
+      <button class="filter-btn" data-filter="certificate"
+        onclick="filterProjects('certificate', this)">Certificates</button>
     </div>
 
     <!-- [FIX 6] auto-fill responsive grid -->
@@ -2524,7 +2643,7 @@
         </div>
 
         <!-- Mobile Application Platform -->
-        <div class="project-card" data-category="achievement">
+        <div class="project-card" data-category="achievement certificate">
           <div class="project-image">
             <img src="CodeFest_Certificate.webp" alt="CodeFest" loading="lazy">
             <div class="project-category">Competition</div>
@@ -2548,7 +2667,7 @@
         </div>
 
         <!-- OOP Concept Mastery -->
-        <div class="project-card" data-category="achievement">
+        <div class="project-card" data-category="achievement certificate">
           <div class="project-image">
             <img src="CodingBee_Certificate.jpg" alt="Coding Bee" loading="lazy">
             <div class="project-category">Achievement</div>
@@ -2572,7 +2691,7 @@
         </div>
 
         <!-- YOUTH HACKATHON -->
-        <div class="project-card" data-category="achievement">
+        <div class="project-card" data-category="achievement certificate">
           <div class="project-image">
             <img src="Lusdoc_Hackaton (1).png" alt="IGNITE HACKathon 2025 Certificate" loading="lazy">
             <div class="project-category">ACHIEVEMENT</div>
@@ -2591,6 +2710,25 @@
           </div>
         </div>
 
+        <!-- LPI System Administration -->
+        <div class="project-card" data-category="certificate">
+          <div class="project-image cert-banner">
+            <i class="fab fa-linux" aria-hidden="true"></i>
+            <div class="project-category">Certificate</div>
+          </div>
+          <div class="project-info">
+            <h3>System Administration Course</h3>
+            <p class="project-description">
+              Linux Professional Institute (LPI), June 2023. Completed coursework in Linux system administration.
+            </p>
+            <div class="project-tags">
+              <span class="project-tag">Linux</span>
+              <span class="project-tag">SysAdmin</span>
+              <span class="project-tag">LPI</span>
+            </div>
+          </div>
+        </div>
+
         <!-- Show Less Button (inside expanded section) -->
         <div class="show-more-wrapper" id="showLessWrapper">
           <button class="btn-show-more expanded" onclick="collapseMoreProjects()">
@@ -2604,68 +2742,62 @@
     </div>
   </section>
 
-  <!-- About & Credentials: plain, factual text that search engines and AI assistants can quote directly -->
-  <section class="about-facts" id="about" aria-labelledby="about-heading">
-    <h2 id="about-heading" class="section-title">About Kent Jocel Lusdoc</h2>
-    <p class="about-summary">
-      <strong>Kent Jocel Lusdoc</strong> is a full stack web developer and website designer based in
-      Santa Rosa City, Laguna, Philippines. He holds a BS in Information Technology from STI College Santa Rosa
-      (2022&ndash;2026) and has been building websites and web applications for real businesses since 2022.
-      He currently works full-time as Web Developer &amp; Admin at 3XB Corporate, a US-based company, where he
-      builds and manages 10+ websites. Before that he managed 4+ branch websites for Skyline Dental in Australia
-      and built the Worldcity Real Estate platforms for the Philippines and Dubai.
-      He works with React, Vue, TypeScript, Node.js, Laravel, PHP, .NET, WordPress, Shopify, and Supabase, and is
-      available for freelance and remote projects.
-    </p>
+  <!-- Experience: compact work-history list (dates, role, company) -->
+  <section class="exp-section" id="about" aria-labelledby="exp-heading">
+    <div class="exp-head">
+      <h2 id="exp-heading" class="exp-label">&mdash; experience</h2>
+      <a class="exp-more" href="https://www.linkedin.com/in/kent-jocel-lusdoc-b43a72363/details/experience/"
+        target="_blank" rel="noopener">Full history &rarr;</a>
+    </div>
 
-    <div class="facts-grid">
-      <div class="fact-card">
-        <h3><i class="fas fa-graduation-cap"></i> Education</h3>
-        <ul>
-          <li>BS Information Technology &mdash; STI College Santa Rosa (2022&ndash;2026)</li>
-        </ul>
-      </div>
+    <ol class="exp-list">
+      <li class="exp-row">
+        <span class="exp-date">Oct 2026 &ndash; now</span>
+        <span class="exp-role">Web Developer &amp; Admin</span>
+        <span class="exp-org">3XB Corporate &middot; US</span>
+      </li>
+      <li class="exp-row">
+        <span class="exp-date">Jul &ndash; Oct 2026</span>
+        <span class="exp-role">Web Developer &amp; Admin</span>
+        <span class="exp-org">Skyline Dental &middot; Australia</span>
+      </li>
+      <li class="exp-row">
+        <span class="exp-date">Jan &ndash; Jun 2026</span>
+        <span class="exp-role">Full Stack Developer (IT Intern)</span>
+        <span class="exp-org">Worldcity Real Estate &middot; PH / Dubai</span>
+      </li>
+      <li class="exp-row">
+        <span class="exp-date">2022 &ndash; now</span>
+        <span class="exp-role">Freelance Web Developer</span>
+        <span class="exp-org">Self-employed &middot; Remote</span>
+      </li>
+    </ol>
 
-      <div class="fact-card">
-        <h3><i class="fas fa-briefcase"></i> Experience</h3>
-        <ul>
-          <li><strong>Web Developer &amp; Admin</strong> &mdash; 3XB Corporate, US (Oct 2026&ndash;present, full-time, remote):
-            builds and manages 10+ websites with WordPress, Shopify, and PHP, and provides remote tech support</li>
-          <li><strong>Web Developer &amp; Admin</strong> &mdash; Skyline Dental, Australia (Jul&ndash;Oct 2026, full-time contract, remote):
-            built and managed 4+ websites for the clinic's branches, working with staff and the marketing team</li>
-          <li>Full Stack Developer (IT Intern) &mdash; Worldcity Real Estate Corp. (Jan&ndash;Jun 2026):
-            <a href="https://worldcityrealestate.ph/" target="_blank" rel="noopener">worldcityrealestate.ph</a>,
-            <a href="https://worldcityrealestate.com/" target="_blank" rel="noopener">worldcityrealestate.com</a></li>
-          <li>Freelance Web Developer (2022&ndash;present) &mdash; clients include
-            <a href="https://helmsandwhite.com.au/" target="_blank" rel="noopener">Helms &amp; White Dental</a>,
-            <a href="https://dilleendental.com.au/" target="_blank" rel="noopener">Dilleen Dental</a>,
-            <a href="https://manguioblaw.com/" target="_blank" rel="noopener">Manguiob Law</a>, and
-            <a href="https://solarpower.com.ph/" target="_blank" rel="noopener">Solar Power Energy Corp.</a></li>
-        </ul>
-      </div>
-
-      <div class="fact-card">
-        <h3><i class="fas fa-certificate"></i> Certifications &amp; Awards</h3>
-        <ul>
-          <li>System Administration Course &mdash; Linux Professional Institute (LPI), June 2023</li>
-          <li>CodeFest Runner-up &mdash; STI College, 2024
-            (<a href="https://drive.google.com/file/d/1PHimiTOzNvU48-sCS40NM4t6YwRM1z5e/view" target="_blank" rel="noopener">proof</a>)</li>
-          <li>CodingBee 2nd Runner-up &mdash; STI College, 2025
-            (<a href="https://drive.google.com/file/d/1IUnkn7VIOyRHp4J603EZIyfGv1otWM0D/view" target="_blank" rel="noopener">certificate</a>)</li>
-          <li>IGNITE HACKathon 2025 &mdash; City Youth Development Office, Santa Rosa, Laguna
-            (<a href="https://drive.google.com/file/d/1wVob_J4IQesXs7LPEHr1PAOfctlW4CHG/view?usp=sharing" target="_blank" rel="noopener">certificate</a>)</li>
-        </ul>
-      </div>
-
-      <div class="fact-card">
+    <div class="contact-card">
+      <div class="contact-card-head">
         <h3><i class="fas fa-address-card"></i> Contact</h3>
-        <ul>
-          <li>Email: <a href="mailto:kentjocellusdoc@gmail.com">kentjocellusdoc@gmail.com</a></li>
-          <li>Phone: <a href="tel:+639201195508">+63 920 119 5508</a></li>
-          <li>Location: Santa Rosa City, Laguna, Philippines (remote-friendly)</li>
-          <li>GitHub: <a href="https://github.com/kikenTheGreat" target="_blank" rel="noopener me">github.com/kikenTheGreat</a></li>
-          <li>LinkedIn: <a href="https://www.linkedin.com/in/kent-jocel-lusdoc-b43a72363/" target="_blank" rel="noopener me">Kent Jocel Lusdoc</a></li>
-        </ul>
+      </div>
+      <div class="contact-tiles">
+        <a class="contact-tile" href="mailto:kentjocellusdoc@gmail.com">
+          <span class="tile-icon"><i class="fas fa-envelope"></i></span>
+          <span class="tile-text"><span class="tile-label">Email</span><span class="tile-value">kentjocellusdoc@gmail.com</span></span>
+        </a>
+        <a class="contact-tile" href="tel:+639201195508">
+          <span class="tile-icon"><i class="fas fa-phone"></i></span>
+          <span class="tile-text"><span class="tile-label">Phone</span><span class="tile-value">+63 920 119 5508</span></span>
+        </a>
+        <div class="contact-tile">
+          <span class="tile-icon"><i class="fas fa-location-dot"></i></span>
+          <span class="tile-text"><span class="tile-label">Location</span><span class="tile-value">Santa Rosa City, Laguna, PH &middot; Remote</span></span>
+        </div>
+        <a class="contact-tile" href="https://github.com/kikenTheGreat" target="_blank" rel="noopener me">
+          <span class="tile-icon"><i class="fab fa-github"></i></span>
+          <span class="tile-text"><span class="tile-label">GitHub</span><span class="tile-value">github.com/kikenTheGreat</span></span>
+        </a>
+        <a class="contact-tile" href="https://www.linkedin.com/in/kent-jocel-lusdoc-b43a72363/" target="_blank" rel="noopener me">
+          <span class="tile-icon"><i class="fab fa-linkedin-in"></i></span>
+          <span class="tile-text"><span class="tile-label">LinkedIn</span><span class="tile-value">Kent Jocel Lusdoc</span></span>
+        </a>
       </div>
     </div>
   </section>
@@ -2782,7 +2914,7 @@
         moreContainer.classList.remove('hidden');
         topWrapper.style.display = 'none';
         allCards.forEach(card => {
-          if (card.dataset.category === filter) {
+          if (card.dataset.category.split(' ').includes(filter)) {
             card.classList.remove('filter-hidden');
           } else {
             card.classList.add('filter-hidden');
