@@ -1837,7 +1837,7 @@
       --serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
       max-width: 1280px;
       margin: 0 auto;
-      padding: var(--space-2xl, 5rem) var(--space-md);
+      padding: var(--space-2xl, 5rem) var(--space-md) 0;
     }
 
     .about-grid {
@@ -2082,6 +2082,255 @@
     @media (max-width: 560px) {
       .about-items {
         grid-template-columns: 1fr;
+      }
+    }
+
+    /* ============================================
+       TECH STACK & TOOLS (icon tiles + code-card decor)
+    ============================================ */
+    .tools-section {
+      --serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+    }
+
+    .tools-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: end;
+    }
+
+    .tools-group + .tools-group {
+      margin-top: 1.25rem;
+    }
+
+    .tools-group h3 {
+      font-family: var(--serif);
+      font-size: clamp(1.2rem, 1.8vw, 1.35rem);
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 0.6rem;
+    }
+
+    .tools-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(68px, 76px));
+      gap: 0.8rem 0.6rem;
+      max-width: 900px;
+    }
+
+    .tool {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      text-align: center;
+    }
+
+    .tool-tile {
+      width: 100%;
+      max-width: 68px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid color-mix(in srgb, var(--text-primary) 40%, transparent);
+      background: color-mix(in srgb, var(--text-primary) 2%, transparent);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .tool:hover .tool-tile {
+      transform: translateY(-4px);
+      border-color: var(--text-primary);
+      background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+    }
+
+    .tool-tile img {
+      width: 48%;
+      height: 48%;
+      object-fit: contain;
+    }
+
+    .tool-tile .fa-store {
+      font-size: 1.4rem;
+      color: #4285f4;
+    }
+
+    .tool-name {
+      font-family: var(--serif);
+      font-size: clamp(0.9rem, 1.1vw, 0.98rem);
+      line-height: 1.2;
+      color: var(--text-secondary);
+    }
+
+    body.light-mode .tool-tile .icon-mono {
+      filter: invert(1);
+    }
+
+    /* Decorative stacked code cards */
+    .tools-decor {
+      position: relative;
+      height: 420px;
+      font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+    }
+
+    .deco-card {
+      position: absolute;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(160deg, #1d1d1f 0%, #111112 100%);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      transition: transform 0.5s ease;
+    }
+
+    .deco-card--back {
+      top: 6%;
+      left: 0;
+      width: 74%;
+      height: 70%;
+      transform: rotate(-8deg);
+      background: linear-gradient(160deg, #2a2a2c 0%, #18181a 100%);
+    }
+
+    .deco-card--front {
+      top: 18%;
+      right: 0;
+      width: 84%;
+      transform: rotate(4deg);
+      z-index: 2;
+    }
+
+    .tools-decor:hover .deco-card--back { transform: rotate(-11deg) translateX(-8px); }
+    .tools-decor:hover .deco-card--front { transform: rotate(2deg) translateY(-6px); }
+
+    .deco-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.7rem;
+      color: #8e8e93;
+    }
+
+    .deco-bar i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff5f57;
+    }
+
+    .deco-bar i:nth-child(2) { background: #febc2e; }
+    .deco-bar i:nth-child(3) { background: #28c840; }
+    .deco-bar span { margin-left: 0.5rem; }
+
+    .deco-term {
+      margin: 0;
+      padding: 0.9rem 1rem;
+      font-size: 0.72rem;
+      line-height: 1.8;
+      color: #a1a1aa;
+      white-space: pre;
+    }
+
+    .deco-code {
+      margin: 0;
+      padding: 1rem 1.1rem 1.3rem;
+      font-size: clamp(0.72rem, 0.9vw, 0.8rem);
+      line-height: 1.75;
+      color: #e4e4e7;
+      white-space: pre;
+      overflow: hidden;
+    }
+
+    .c-com { color: #6b7280; font-style: italic; }
+    .c-key { color: #c084fc; }
+    .c-var { color: #93c5fd; }
+    .c-str { color: #fcd34d; }
+    .c-ok  { color: #4ade80; }
+
+    .deco-tape {
+      position: absolute;
+      top: 11%;
+      left: 14%;
+      z-index: 3;
+      padding: 0.35rem 1.4rem;
+      transform: rotate(-6deg);
+      background: rgba(220, 38, 38, 0.88);
+      color: #fff5f5;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      clip-path: polygon(2% 0, 98% 6%, 100% 100%, 0 94%);
+    }
+
+    .deco-badge {
+      position: absolute;
+      z-index: 4;
+      width: 78px;
+      height: 78px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f4f4f5 0%, #d4d4d8 60%, #a1a1aa 100%);
+      color: #3f3f46;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow:
+        0 0 0 4px #d4d4d8,
+        0 0 0 6px #71717a,
+        0 10px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .deco-badge::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1px dashed rgba(63, 63, 70, 0.55);
+    }
+
+    .deco-badge--a { top: 14%; right: 4%; transform: rotate(12deg); }
+    .deco-badge--b { bottom: 4%; left: 4%; transform: rotate(-10deg); width: 64px; height: 64px; font-size: 0.7rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tool-tile,
+      .deco-card {
+        transition: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .tools-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .tools-decor {
+        width: min(100%, 380px);
+        height: 380px;
+        margin: var(--space-md) auto 0;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .tools-grid {
+        grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+        gap: 0.9rem 0.75rem;
+      }
+
+      .tools-decor {
+        display: none;
       }
     }
 
@@ -2589,11 +2838,9 @@
 
       <div class="about-main">
         <h2 id="about-heading" class="about-hello">Hi, I&rsquo;m Kent!</h2>
-        <p class="about-bio">BS Information Technology graduate from Santa Rosa City, Laguna, Philippines with hands-on
-          experience building and managing production websites and web apps for clients in the US, Australia, the
-          Philippines, and Dubai. Skilled in full stack development with React, Vue, Laravel, and .NET, and in WordPress,
-          Shopify, and SEO setup. Currently Web Developer &amp; Admin at 3XB Corporate, managing 10+ websites, and open
-          to freelance and remote work.</p>
+        <p class="about-bio">BS Information Technology graduate from Santa Rosa City, Laguna, Philippines, and Web
+          Developer &amp; Admin at 3XB Corporate managing 10+ websites. I build full stack apps with React, Vue, Laravel
+          and .NET, plus WordPress, Shopify and SEO, for clients in the US, Australia, the Philippines and Dubai.</p>
 
         <div class="about-block">
           <h3 class="about-title">Work Experience</h3>
@@ -2641,77 +2888,85 @@
     </div>
   </section>
 
-  <!-- Features / Tech Stack Section -->
-  <section id="features">
-    <div class="tech-stack-wrap">
-      <div class="tech-stack-card">
-        <div class="tech-stack-header">
-          <div>
-            <h2 class="tech-stack-title">Tech Stack</h2>
-            <p class="tech-stack-subtitle">Professional tools and technologies I use to ship production work.</p>
-          </div>
+  <!-- Tech Stack & Tools: logo tiles (left), stacked code cards (right) -->
+  <section class="tools-section" id="features" aria-labelledby="tools-heading">
+    <h2 id="tools-heading" class="about-title">Tech Stack &amp; Tools</h2>
+    <div class="tools-layout">
+      <div class="tools-groups">
+        <div class="tools-group">
+          <h3>Front End</h3>
+          <ul class="tools-grid">
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">HTML</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">CSS</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">TypeScript</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">React</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">Vue.js</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">Tailwind</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">Bootstrap</span></li>
+          </ul>
         </div>
-
-        <!-- [FIX 6] Responsive grid with breakpoints -->
-        <div class="stack-grid">
-          <div class="stack-group">
-            <h3><i class="fas fa-laptop-code"></i> Front End</h3>
-            <div class="stack-chips">
-              <span class="stack-chip"><i class="fas fa-check"></i> HTML</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> CSS</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> Tailwind CSS</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> Bootstrap</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> TypeScript</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> React.js</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> Vue.js</span>
-            </div>
-          </div>
-
-          <div class="stack-group">
-            <h3><i class="fas fa-server"></i> Back End</h3>
-            <div class="stack-chips">
-              <span class="stack-chip"><i class="fas fa-check"></i> PHP</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> C# .NET</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> Laravel</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> Node.js</span>
-            </div>
-          </div>
-
-          <div class="stack-group">
-            <h3><i class="fas fa-database"></i> Database</h3>
-            <div class="stack-chips">
-              <span class="stack-chip"><i class="fas fa-check"></i> MySQL</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> SQL Server</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> Supabase</span>
-            </div>
-          </div>
-
-          <div class="stack-group full-width">
-            <h3><i class="fas fa-screwdriver-wrench"></i> Developer Tools</h3>
-            <div class="stack-chips">
-              <span class="stack-chip"><i class="fas fa-check"></i> Discord</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> VS Code</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> Jira</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> Git</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> GitHub</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> Docker</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> Microsoft Teams</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> Cloudflare</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> Vercel</span>
-            </div>
-          </div>
-
-          <div class="stack-group full-width">
-            <h3><i class="fas fa-magnifying-glass-chart"></i> CMS &amp; SEO</h3>
-            <div class="stack-chips">
-              <span class="stack-chip"><i class="fas fa-check"></i> WordPress</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> Yoast SEO</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> Google Search Console</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> Google Analytics</span>
-              <span class="stack-chip"><i class="fas fa-check"></i> Google Business Profile</span>
-            </div>
-          </div>
+        <div class="tools-group">
+          <h3>Back End &amp; Database</h3>
+          <ul class="tools-grid">
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">PHP</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/laravel/laravel-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">Laravel</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">Node.js</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">C#</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">.NET</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">MySQL</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">SQL Server</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">Supabase</span></li>
+          </ul>
         </div>
+        <div class="tools-group">
+          <h3>CMS, E-commerce &amp; SEO</h3>
+          <ul class="tools-grid">
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.simpleicons.org/wordpress" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">WordPress</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.simpleicons.org/shopify" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">Shopify</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.simpleicons.org/yoast" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">Yoast SEO</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.simpleicons.org/googlesearchconsole" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">Search Console</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.simpleicons.org/googleanalytics" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">Analytics</span></li>
+            <li class="tool"><span class="tool-tile"><i class="fas fa-store" aria-hidden="true"></i></span><span class="tool-name">Business Profile</span></li>
+          </ul>
+        </div>
+        <div class="tools-group">
+          <h3>Developer Tools</h3>
+          <ul class="tools-grid">
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">VS Code</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">Git</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.simpleicons.org/github/white" alt="" class="icon-mono" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">GitHub</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">Docker</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.simpleicons.org/vercel/white" alt="" class="icon-mono" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">Vercel</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cloudflare/cloudflare-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">Cloudflare</span></li>
+            <li class="tool"><span class="tool-tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jira/jira-original.svg" alt="" width="32" height="32" loading="lazy" decoding="async"></span><span class="tool-name">Jira</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tools-decor" aria-hidden="true">
+        <div class="deco-card deco-card--back">
+          <div class="deco-bar"><i></i><i></i><i></i><span>terminal</span></div>
+<pre class="deco-term">$ npm run build
+<span class="c-ok">&#10003;</span> compiled in 2.4s
+$ git push origin main
+<span class="c-ok">&#10003;</span> deployed to vercel
+$ _</pre>
+        </div>
+        <span class="deco-tape">Open to work</span>
+        <div class="deco-card deco-card--front">
+          <div class="deco-bar"><i></i><i></i><i></i><span>kent.ts</span></div>
+<pre class="deco-code"><span class="c-com">// what I bring to your team</span>
+<span class="c-key">const</span> <span class="c-var">kent</span> = {
+  role: <span class="c-str">"Full Stack Dev"</span>,
+  frontend: [<span class="c-str">"React"</span>, <span class="c-str">"Vue"</span>],
+  backend: [<span class="c-str">"Laravel"</span>, <span class="c-str">".NET"</span>],
+  cms: [<span class="c-str">"WordPress"</span>, <span class="c-str">"Shopify"</span>],
+  remote: <span class="c-key">true</span>,
+  available: <span class="c-key">true</span>,
+};</pre>
+        </div>
+        <span class="deco-badge deco-badge--a">Hire me</span>
+        <span class="deco-badge deco-badge--b">Hire me</span>
       </div>
     </div>
   </section>
