@@ -2330,9 +2330,13 @@
       }
     }
 
+    .tools-groups {
+      min-width: 0;
+    }
+
     @media (max-width: 900px) {
       .tools-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .tools-decor {
@@ -2344,7 +2348,7 @@
 
     @media (max-width: 560px) {
       .tools-grid {
-        grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(64px, 100%), 1fr));
         gap: 0.9rem 0.75rem;
       }
 
@@ -2766,6 +2770,19 @@
       text-transform: uppercase;
     }
 
+    @media (max-width: 560px) {
+      #portfolio .portfolio-filters {
+        gap: 0.5rem;
+      }
+
+      #portfolio .filter-btn {
+        min-height: 40px;
+        padding: 0 0.95rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+      }
+    }
+
     #portfolio .filter-btn:hover {
       border-color: var(--text-primary);
       color: var(--text-primary);
@@ -2780,6 +2797,13 @@
     /* Cards */
     #portfolio .portfolio-grid {
       gap: clamp(1rem, 2vw, 1.5rem);
+    }
+
+    /* More breathing room between cards once they stack in one column */
+    @media (max-width: 720px) {
+      #portfolio .portfolio-grid {
+        row-gap: 2.25rem;
+      }
     }
 
     #portfolio .project-card,
@@ -3111,9 +3135,18 @@
         grid-template-columns: 1fr;
       }
 
+      .cta-details {
+        margin-top: 2.5rem;
+      }
+
       .cta-details li {
         border-left: 0;
-        padding-left: 0;
+        padding: 0.85rem 0;
+        gap: 0.2rem;
+      }
+
+      .cta-details li > a {
+        min-height: 0;
       }
 
       .cta-details li + li {
