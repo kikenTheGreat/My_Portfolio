@@ -656,8 +656,8 @@
         </div>
 
         <div class="about-block">
-          <h3 class="about-title">Contacts</h3>
-          <ul class="about-contacts">
+          <h3 class="about-title"><button type="button" class="about-toggle" aria-controls="about-contacts-panel">Contacts<span class="about-plus" aria-hidden="true"></span></button></h3>
+          <ul class="about-contacts about-panel" id="about-contacts-panel">
             <li><i class="fa-regular fa-circle-user"></i><span>Kent Jocel Lusdoc</span></li>
             <li><i class="fa-regular fa-envelope"></i><a href="mailto:kentjocellusdoc@gmail.com">kentjocellusdoc@gmail.com</a></li>
             <li><i class="fas fa-phone"></i><a href="tel:+639201195508">+63 920 119 5508</a></li>
@@ -675,8 +675,8 @@
           and .NET, plus WordPress, Shopify and SEO, for clients in the US, Australia, the Philippines and Dubai.</p>
 
         <div class="about-block" id="experience">
-          <h3 class="about-title">Work Experience</h3>
-          <div class="about-items">
+          <h3 class="about-title"><button type="button" class="about-toggle" aria-controls="about-experience-panel">Work Experience<span class="about-plus" aria-hidden="true"></span></button></h3>
+          <div class="about-items about-panel" id="about-experience-panel">
             <div class="about-item">
               <p class="about-date">October 2026 &ndash; Present</p>
               <h4 class="about-role">Web Developer &amp; Admin</h4>
@@ -701,8 +701,8 @@
         </div>
 
         <div class="about-block">
-          <h3 class="about-title">Education</h3>
-          <div class="about-items">
+          <h3 class="about-title"><button type="button" class="about-toggle" aria-controls="about-education-panel">Education<span class="about-plus" aria-hidden="true"></span></button></h3>
+          <div class="about-items about-panel" id="about-education-panel">
             <div class="about-item">
               <p class="about-date">2022 &ndash; 2026</p>
               <h4 class="about-role">Bachelor of Science in Information Technology</h4>
@@ -1724,6 +1724,32 @@ $ _</pre>
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') setOpen(false);
       });
+    })();
+    // About: Work Experience / Education / Contacts collapse into an accordion on small screens
+    (function () {
+      var mq = window.matchMedia('(max-width: 900px)');
+      var toggles = document.querySelectorAll('.about-toggle');
+      var sync = function () {
+        toggles.forEach(function (btn) {
+          var block = btn.closest('.about-block');
+          if (mq.matches) {
+            btn.setAttribute('aria-expanded', block.classList.contains('open') ? 'true' : 'false');
+            btn.removeAttribute('tabindex');
+          } else {
+            btn.removeAttribute('aria-expanded');
+            btn.setAttribute('tabindex', '-1');
+          }
+        });
+      };
+      toggles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!mq.matches) return;
+          btn.closest('.about-block').classList.toggle('open');
+          sync();
+        });
+      });
+      mq.addEventListener('change', sync);
+      sync();
     })();
   </script>
 </body>
