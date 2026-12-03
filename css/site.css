@@ -3143,9 +3143,20 @@ body.light-mode #navbar .theme-toggle-btn .toggle-text {
   border-color: var(--text-primary);
 }
 
+/* Mobile menu overlays the page instead of pushing the hero down */
 #navbar .mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1001;
+  max-height: calc(100vh - 68px);
+  max-height: calc(100svh - 68px);
+  overflow-y: auto;
   border-top: 1px solid var(--line);
-  background: transparent;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-dark);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
 }
 
 #navbar .mobile-menu a {
