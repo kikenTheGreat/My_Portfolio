@@ -1167,25 +1167,73 @@ section {
   .hs-inner {
     grid-template-columns: 1fr;
     min-height: 0;
-    padding-top: 1rem;
+    padding-top: clamp(6rem, 26vw, 8rem);
     gap: 0;
   }
 
-  /* Mobile: laptop seen from above on top, fading into the text below */
+  /* Lit concrete wall with a diagonal light beam, fading to black under the laptop */
+  .hero-show {
+    background:
+      linear-gradient(180deg, transparent 0%, transparent 34%, rgba(11, 11, 11, 0.85) 52%, #0b0b0b 64%),
+      linear-gradient(115deg, rgba(0, 0, 0, 0.35) 0%, transparent 28%, rgba(255, 255, 255, 0.16) 46%,
+        rgba(255, 255, 255, 0.3) 58%, rgba(255, 255, 255, 0.1) 70%, transparent 82%),
+      radial-gradient(ellipse at 55% 18%, #6b6b6e 0%, #3a3a3c 45%, #161616 85%);
+  }
+
+  /* Mobile: no laptop */
   .hs-visual {
-    --lw: min(420px, 74vw);
+    display: none !important;
+  }
+
+  /* Mobile: hero sized to its content, short gap before About */
+  .hs-inner {
+    padding-bottom: 2rem;
+  }
+
+  /* (laptop styles below kept in case it is shown again) */
+  .hs-visual {
+    --lw: min(380px, 70vw);
     order: -1;
-    perspective: 1400px;
+    perspective: 1100px;
     perspective-origin: 50% 0%;
-    padding-bottom: calc(var(--lw) * 0.3);
+    padding-bottom: calc(var(--lw) * 0.22);
     margin-bottom: 0.5rem;
-    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 96%);
+    mask-image: linear-gradient(180deg, #000 50%, transparent 96%);
   }
 
   .hs-laptop,
   .hs-laptop:hover {
-    transform: rotateX(-34deg) rotateZ(4deg);
+    transform: translateX(4%) rotateX(-26deg) rotateY(-8deg) rotateZ(2deg);
+  }
+
+  .hs-lid {
+    background: #0a0a0a;
+    box-shadow: 0 0 0 2px #1c1c1e, 0 0 0 3px #3a3a3c, inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+
+  .hs-deck {
+    background:
+      radial-gradient(ellipse at 30% 10%, rgba(255, 255, 255, 0.08), transparent 60%),
+      linear-gradient(180deg, #2c2c2e 0%, #1c1c1e 60%, #111 100%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+
+  .hs-deck::after {
+    background: linear-gradient(180deg, #2c2c2e, #0e0e0f);
+  }
+
+  .hs-keys {
+    background: #0f0f10;
+  }
+
+  .hs-keys i {
+    background: linear-gradient(180deg, #232325, #151516);
+  }
+
+  .hs-pad {
+    background: linear-gradient(180deg, #2a2a2c, #202022);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
   }
 
   .hs-shadow {
@@ -1193,14 +1241,35 @@ section {
   }
 
   .hs-eyebrow {
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
     white-space: nowrap;
-    color: #a1a1aa;
+    color: #d4d4d8;
+  }
+
+  .hs-title {
+    font-size: clamp(3.4rem, 16vw, 5rem);
   }
 
   .hs-lead {
-    font-size: 0.95rem;
+    font-size: 1rem;
+    color: #d4d4d8;
+  }
+
+  /* Home page, dark mode: header floats transparently over the hero until you scroll */
+  body:not(.light-mode):has(.hero-show) > header {
+    margin-bottom: -68px;
+  }
+
+  body:not(.light-mode):has(.hero-show) #navbar:not(.scrolled) {
+    background: transparent;
+    border-bottom-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  body:not(.light-mode):has(.hero-show) .hs-inner {
+    padding-top: calc(68px + clamp(6rem, 26vw, 8rem));
   }
 }
 
@@ -1836,6 +1905,10 @@ body.light-mode .browser {
 }
 
 @media (max-width: 900px) {
+  .about-section {
+    padding-top: 2.5rem;
+  }
+
   /* Single column: heading + bio, then photos, then experience, then contacts */
   .about-grid {
     display: flex;
