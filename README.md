@@ -29,3 +29,17 @@ Notes
 - The site includes a theme toggle (dark/light) that persists your choice.
 - CSS lives in `css/styles.css` (and `css/styles.min.css` for production/minified).
 - If you want me to push to your remote, share the repo URL and whether to use HTTPS or SSH.
+
+## Separate pages (Projects / Experience / Certifications)
+
+`/projects/`, `/experience/` and `/certifications/` are generated from `index.html`
+so Google can show them as sitelinks under the homepage result.
+
+After editing a project card, job or certificate in `index.html`, run:
+
+```powershell
+python build_pages.py
+```
+
+This rewrites the three pages and `sitemap.xml`. Commit the generated files too.
+Styles for every page live in `css/site.css`.

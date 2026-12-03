@@ -7,15 +7,33 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://kentjocellusdoc.vercel.app/llms.txt</loc>
+    <loc>https://kentjocellusdoc.vercel.app/projects/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kentjocellusdoc.vercel.app/experience/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://kentjocellusdoc.vercel.app/certifications/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://kentjocellusdoc.vercel.app/llms.txt</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://kentjocellusdoc.vercel.app/Kent_Jocel_Lusdoc_Resume.pdf</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
 </urlset>
