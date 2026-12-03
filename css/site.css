@@ -1167,15 +1167,40 @@ section {
   .hs-inner {
     grid-template-columns: 1fr;
     min-height: 0;
+    padding-top: 1rem;
+    gap: 0;
   }
 
+  /* Mobile: laptop seen from above on top, fading into the text below */
   .hs-visual {
-    --lw: min(460px, 82vw);
+    --lw: min(420px, 74vw);
+    order: -1;
+    perspective: 1400px;
+    perspective-origin: 50% 0%;
+    padding-bottom: calc(var(--lw) * 0.3);
+    margin-bottom: 0.5rem;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
   }
 
   .hs-laptop,
   .hs-laptop:hover {
-    transform: rotateX(-14deg) rotateY(-12deg);
+    transform: rotateX(-34deg) rotateZ(4deg);
+  }
+
+  .hs-shadow {
+    display: none;
+  }
+
+  .hs-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    white-space: nowrap;
+    color: #a1a1aa;
+  }
+
+  .hs-lead {
+    font-size: 0.95rem;
   }
 }
 
