@@ -92,6 +92,7 @@ def page(*, path: str, title: str, h1: str, description: str, lead: str,
             "isPartOf": {"@id": f"{SITE}/#website"},
             "about": {"@id": PERSON_ID},
             "breadcrumb": {"@id": f"{url}#breadcrumb"},
+            **({"mainEntity": {"@id": PERSON_ID}} if schema_type == "AboutPage" else {}),
             "dateModified": TODAY,
             "inLanguage": "en",
         },
@@ -234,6 +235,10 @@ def grid(items: list[str]) -> str:
     return '    <div class="portfolio-grid">\n' + "\n".join(absolutize(c) for c in items) + "\n    </div>"
 
 
+# The Person from the homepage's JSON-LD, so pages that describe Kent carry the full entity
+_ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', SRC, re.S).group(1))
+PERSON = next(n for n in _ld["@graph"] if n.get("@type") == "Person")
+
 # ---------------------------------------------------------------- pages
 all_cards = cards()
 certs = [c for cat, c in all_cards if "achievement" in cat.split()]
@@ -322,7 +327,10 @@ experience = page(
     lead=("My full professional experience across web development, website administration and "
           "full stack engineering for clients in the US, Australia, the Philippines and Dubai."),
     body=absolutize(about) + "\n\n  " + absolutize(tools),
-    schema_type="ProfilePage",
+    # AboutPage, not ProfilePage: the homepage is the ProfilePage for this person, and Google's
+    # ProfilePage check fails unless the full Person sits on the same page.
+    schema_type="AboutPage",
+    extra_schema=[PERSON],
 )
 
 # ---------------------------------------------------------------- write
