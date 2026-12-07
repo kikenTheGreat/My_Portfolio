@@ -46,7 +46,7 @@ This is the official profile of Kent Jocel Lusdoc. The facts below match his por
 ## Selected live projects
 
 - World City Architects: https://worldcityarchitects.com/
-- Manguiob Law: https://manguiblaw.vercel.app/
+- Manguiob Law: https://manguioblaw-copy.vercel.app/
 - Solar Power Energy Corporation: https://solarpower.com.ph/
 - Milyan Solar Power: https://milyan-website.vercel.app/
 - Acclaim Dental redesign: https://acclaim-redesign.vercel.app/
