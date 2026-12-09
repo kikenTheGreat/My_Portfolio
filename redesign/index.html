@@ -93,6 +93,22 @@
     .log li::before,.log li:nth-child(even)::before{left:5px;right:auto;width:2rem;top:2.2rem;transform-origin:left}
   }
 
+  /* Big number filled with project screenshots */
+  .shipped{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:clamp(2rem,5vw,5rem);min-height:90svh}
+  .shipped h2.big{font-size:clamp(2.2rem,4.2vw,4rem)}
+  .shipped p{color:var(--mute);font-size:1.1rem;max-width:32rem}
+  .shipped .btn{display:inline-block;margin-top:2rem}
+  .shipped .btn:hover{border-color:var(--acc)}
+  .shipped svg{width:100%;height:auto;overflow:visible}
+  .shipped text{font:700 500px 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.05em}
+  .shipped{background:var(--ink);color:#0b1220}
+  .shipped p{color:#455170}
+  .shipped .mono{color:#0f766e}
+  .shipped .btn{border-color:#0b1220}
+  .shipped .btn:hover{background:#0b1220;border-color:#0b1220;color:var(--ink)}
+  .shipped svg>text{stroke:#0f766e}
+  @media (max-width:760px){.shipped{grid-template-columns:1fr;min-height:0}}
+
   .marquee{overflow:hidden;border-block:1px solid var(--line);padding:1.4rem 0;white-space:nowrap;font-size:clamp(1.6rem,4vw,3rem);font-weight:700;color:#35415e}
   .marquee div{display:inline-block;animation:slide 40s linear infinite}
   .marquee+.marquee div{animation-direction:reverse}
@@ -165,6 +181,34 @@
       <li><span class="mono">2022 &ndash; Present</span><h3>Freelance Web Developer</h3><p>BS Information Technology, STI College Santa Rosa (2022&ndash;2026).</p></li>
     </ol>
     </div>
+  </section>
+
+  <section class="block shipped" aria-labelledby="shipped-title">
+    <div>
+      <span class="mono">// by the numbers</span>
+      <h2 class="big" id="shipped-title">20+ Websites Shipped</h2>
+      <p>Real estate, dental clinics, law, solar energy and car rental, for clients in the US, Australia, the Philippines and Dubai.</p>
+      <a class="btn" href="#work">Browse projects</a>
+    </div>
+    <svg viewBox="0 0 1000 520" aria-hidden="true">
+      <defs>
+        <clipPath id="digits"><text class="count" x="500" y="440" text-anchor="middle">20+</text></clipPath>
+      </defs>
+      <g clip-path="url(#digits)">
+        <rect width="1000" height="520" fill="#17264a"/>
+        <g class="reel">
+          <image href="../wcg-dubai.webp" x="0" y="0" width="500" height="250" preserveAspectRatio="xMinYMin slice"/>
+          <image href="../dilleen.webp" x="500" y="0" width="500" height="250" preserveAspectRatio="xMinYMin slice"/>
+          <image href="../rentcar.webp" x="0" y="250" width="500" height="250" preserveAspectRatio="xMinYMin slice"/>
+          <image href="../manguiob-thumbnail.webp" x="500" y="250" width="500" height="250" preserveAspectRatio="xMinYMin slice"/>
+          <image href="../coralcoast.webp" x="0" y="500" width="500" height="250" preserveAspectRatio="xMinYMin slice"/>
+          <image href="../solar.webp" x="500" y="500" width="500" height="250" preserveAspectRatio="xMinYMin slice"/>
+          <image href="../wcg-ph.webp" x="0" y="750" width="500" height="250" preserveAspectRatio="xMinYMin slice"/>
+          <image href="../helmsandwhite.webp" x="500" y="750" width="500" height="250" preserveAspectRatio="xMinYMin slice"/>
+        </g>
+      </g>
+      <text class="count" x="500" y="440" text-anchor="middle" fill="none" stroke="#6ee7b7" stroke-width="3">20+</text>
+    </svg>
   </section>
 
   <section class="work" id="work">
@@ -273,6 +317,34 @@ if (!reduced) {
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);
   draw();
+}
+
+// Big number: counts up when it appears, screenshots roll inside it with the scroll
+if (!reduced) {
+  const section = document.querySelector('.shipped');
+  const counts = section.querySelectorAll('.count');
+  const show = value => counts.forEach(el => { el.textContent = value + '+'; });
+  const reel = section.querySelector('.reel');
+  const roll = () => {
+    const box = section.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight - box.top) / (innerHeight + box.height)));
+    reel.setAttribute('transform', `translate(0 ${-480 * p})`);
+  };
+  addEventListener('scroll', roll, { passive: true });
+  roll();
+  show(0);
+  const seen = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    seen.disconnect();
+    const from = performance.now();
+    const tick = now => {
+      const t = Math.min(1, (now - from) / 1500);
+      show(Math.round(20 * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, { threshold: 0.4 });
+  seen.observe(section);
 }
 
 // 3D laptop that projects the projects as a hologram (built from primitives, no model files)
