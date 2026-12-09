@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Prototype: keep out of search results until it replaces the homepage -->
+<meta name="robots" content="noindex">
+<title>Kent Jocel Lusdoc | Web Developer</title>
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&family=Instrument+Sans:wght@400..600&display=swap">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<style>
+  :root{
+    --dark:#0b0908;--cream:#f1e8da;--paper:#f8f3ea;--ink:#2a1f19;--brown:#3a2920;
+    --tan:#c8a77c;--mute:#7b6a5d;--line:rgba(241,232,218,.14);--line-d:rgba(42,31,25,.16);
+    --ease:cubic-bezier(.65,0,.15,1);--disp:'Host Grotesk',system-ui,sans-serif;
+    --pad:clamp(1rem,5vw,5rem);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{background:var(--dark)}
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  body{background:radial-gradient(70% 55% at 50% 105%,#2b1e16 0%,rgba(11,9,8,0) 70%) fixed,var(--dark);color:var(--cream);font-family:'Instrument Sans',system-ui,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  body.loading{overflow:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  h1,h2,h3,.disp{font-family:var(--disp);font-weight:400;letter-spacing:-.035em;line-height:1.02}
+  .small{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .95rem;font-size:.9rem;border:1px solid rgba(241,232,218,.22);background:rgba(241,232,218,.05);border-radius:2px;transition:background .4s,color .4s,border-color .4s}
+  .btn:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+  .light .btn{border-color:var(--line-d);background:rgba(42,31,25,.03)}
+  .light .btn:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  :focus-visible{outline:2px solid var(--tan);outline-offset:3px}
+
+  /* Text that rolls to a copy of itself on hover */
+  .roll{display:inline-block;overflow:hidden;vertical-align:bottom;line-height:1.25}
+  .roll>span{display:inline-block;position:relative;transition:transform .55s var(--ease)}
+  .roll>span::after{content:attr(data-t);position:absolute;left:0;top:100%}
+  a:hover .roll>span,button:hover .roll>span{transform:translateY(-100%)}
+
+  /* Film grain over everything */
+  .grain{position:fixed;inset:-100%;z-index:70;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(5) infinite}
+  @keyframes grain{20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}}
+
+  /* Loader + the big name behind the 3D laptop */
+  .loader{position:fixed;inset:0;z-index:90;background:radial-gradient(70% 55% at 50% 105%,#2b1e16 0%,rgba(11,9,8,0) 70%),var(--dark)}
+  .bgname{position:fixed;left:0;right:0;top:13vh;z-index:0;text-align:center;font-family:var(--disp);font-weight:500;font-size:12.6vw;line-height:.8;letter-spacing:-.05em;color:var(--cream);white-space:nowrap;pointer-events:none;user-select:none}
+  .bgname span{display:inline-block}
+  body.loading .bgname{z-index:95}
+  #stage{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+  .fallback{display:none;position:absolute;left:50%;top:52%;width:min(560px,70vw);transform:translate(-50%,-50%);border-radius:10px}
+
+  /* Navigation */
+  .logo{position:fixed;top:1.55rem;left:var(--pad);z-index:61;font-family:var(--disp);font-weight:500;font-size:1.12rem;letter-spacing:-.02em;color:#f1e8da;mix-blend-mode:difference;opacity:0;transition:opacity .6s}
+  .nav{position:fixed;top:1.1rem;left:0;right:0;z-index:60;display:flex;justify-content:center;gap:.35rem;pointer-events:none;opacity:0;transform:translateY(-12px);transition:opacity .6s,transform .6s var(--ease)}
+  .show{opacity:1!important;transform:none!important}
+  .nav.show>*{pointer-events:auto}
+  .dock{display:flex;gap:.2rem;padding:.25rem;background:#d3c8b8;border-radius:3px}
+  .dock a{display:grid;place-items:center;width:36px;height:36px;border-radius:2px;color:#3a2920;transition:background .3s,color .3s}
+  .dock a:hover{background:#c2b5a2}
+  .dock a.on{background:#1a130f;color:var(--cream)}
+  .dock svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .hire{display:grid;place-items:center;padding:0 1.1rem;background:#d3c8b8;color:#2a1f19;border-radius:3px;font-size:.9rem;transition:background .3s}
+  .hire:hover{background:var(--cream)}
+
+  /* Hero: a long scroll scene, the laptop stays fixed behind */
+  .hero{position:relative;height:460vh}
+  .anchor{position:absolute;left:0;width:1px;height:1px}
+  .pin{position:sticky;top:0;height:100vh;height:100svh;z-index:3;overflow:hidden}
+  .hud{position:absolute;left:var(--pad);bottom:clamp(1.5rem,7vh,4.5rem);width:min(280px,36vw);font-size:.76rem;color:rgba(241,232,218,.78)}
+  .ruler{position:relative;height:16px;display:flex;justify-content:space-between;align-items:flex-end}
+  .ruler i{width:1px;height:6px;background:rgba(241,232,218,.4)}
+  .ruler i:nth-child(5n+1){height:10px}
+  .ruler b{position:absolute;bottom:0;left:50%;width:1px;height:17px;background:var(--cream)}
+  .ruler-lbl{display:flex;justify-content:space-between;margin:.35rem 0 .9rem;font-size:.68rem;opacity:.55}
+  .readout{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:.85rem;letter-spacing:.06em}
+  .hud p{margin-top:.9rem;opacity:.55;font-size:.74rem}
+  .tag{position:absolute;right:clamp(1rem,7vw,7rem);bottom:clamp(2rem,12vh,7rem);max-width:20.5rem}
+  .tag-role{display:flex;align-items:center;gap:.55rem;margin-bottom:1rem;color:rgba(241,232,218,.75)}
+  .tag-role::before{content:'';width:7px;height:7px;border-radius:50%;background:#8fae7c;box-shadow:0 0 0 4px rgba(143,174,124,.18)}
+  .tag h1{font-size:clamp(1.6rem,2.3vw,2.35rem);margin-bottom:1rem;letter-spacing:-.03em}
+  .tag h1 em,.about h2 em{font-style:normal;color:var(--tan)}
+  .tag p{color:rgba(241,232,218,.68);font-size:.96rem;margin-bottom:1.3rem}
+  .about{position:absolute;left:var(--pad);top:0;bottom:0;width:min(560px,44vw);display:flex;flex-direction:column;justify-content:center}
+  .about h2{font-size:clamp(2.2rem,3.9vw,4rem);margin-bottom:1.4rem}
+  .about p{color:rgba(241,232,218,.7);margin-bottom:1rem;max-width:34rem}
+  .facts{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem;margin-top:1.4rem}
+  .facts div{padding:.85rem 0;border-top:1px solid var(--line)}
+  .facts dt{font-size:.74rem;opacity:.5;margin-bottom:.2rem}
+  .facts dd{font-size:.9rem}
+  .polaroid{position:absolute;right:clamp(2rem,15vw,17rem);top:57vh;width:clamp(130px,11vw,190px);padding:7px 7px 28px;background:#f4efe6;color:#5a4a3e;box-shadow:0 30px 50px -20px rgba(0,0,0,.7)}
+  .polaroid img{aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+  .polaroid figcaption{position:absolute;left:9px;bottom:7px;font-size:.66rem}
+  .reel-copy{position:absolute;left:var(--pad);bottom:clamp(1.5rem,7vh,4.5rem);max-width:22rem}
+  .reel-copy h2{font-size:clamp(1.5rem,2.2vw,2.2rem);margin-top:.5rem}
+  .hero .about>*,.polaroid,.reel-copy{opacity:0}
+
+  /* Shared section shells: opaque, they slide over the fixed laptop */
+  .sec{position:relative;z-index:4}
+  .light{background:var(--cream);color:var(--ink)}
+
+  /* Journey: the line grows with the scroll */
+  .journey{padding:clamp(6rem,13vw,10rem) var(--pad)}
+  .j-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:clamp(4rem,9vw,7rem)}
+  .j-head h2,.rec h2,.w-head h2{font-size:clamp(2.4rem,4.6vw,4.6rem)}
+  .j-head span{color:var(--mute)}
+  .tl{position:relative;max-width:1100px;margin:0 auto}
+  .tl-line{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--ink);transform-origin:top;transform:scaleY(0)}
+  .tl-dot{position:absolute;left:50%;top:0;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink)}
+  .tl ol{list-style:none}
+  .tl li{position:relative;width:50%;padding:0 4.5rem 6.5rem 0;text-align:right}
+  .tl li:nth-child(even){margin-left:50%;padding:0 0 6.5rem 4.5rem;text-align:left}
+  .tl li::before{content:'';position:absolute;top:.9rem;right:0;width:3.3rem;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
+  .tl li:nth-child(even)::before{right:auto;left:0;transform-origin:left}
+  .tl h3{font-size:clamp(1.5rem,2.3vw,2.2rem);margin-bottom:.7rem}
+  .tl p{color:var(--mute);max-width:25rem;display:inline-block;font-size:.96rem}
+  .tl li>*{opacity:0;transform:translateY(26px);transition:opacity .6s .15s,transform .8s var(--ease) .15s}
+  .tl li.on::before{transform:scaleX(1)}
+  .tl li.on>*{opacity:1;transform:none}
+
+  /* Recognition: a deck of cards */
+  .rec{padding:clamp(6rem,12vw,9rem) 1rem clamp(6rem,12vw,9rem);text-align:center;overflow:hidden}
+  .rec>p{color:var(--mute);max-width:28rem;margin:1rem auto 0}
+  .deck{position:relative;width:min(780px,92vw);height:clamp(380px,48vh,440px);margin:clamp(4rem,8vw,6rem) auto 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .card{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1rem,3vw,2.2rem);padding:clamp(1.1rem,2.6vw,2rem);background:var(--brown);color:var(--cream);border-radius:6px;text-align:left;box-shadow:0 26px 50px -26px rgba(42,31,25,.7);will-change:transform}
+  .card .pic{background:#efe6d8;border-radius:3px;display:grid;place-items:center;overflow:hidden}
+  .card .pic img{width:100%;height:100%;object-fit:contain}
+  .card .pic.lpi{font-family:var(--disp);font-size:3.4rem;color:var(--brown);letter-spacing:-.04em}
+  .card .body{display:flex;flex-direction:column;padding:.4rem 0}
+  .card h3{font-size:clamp(1.5rem,2.3vw,2.1rem);margin:.4rem 0 1rem}
+  .card p{opacity:.8;font-size:.98rem}
+  .card cite{margin-top:auto;font-style:normal;font-size:.84rem;opacity:.6}
+  .deck-ui{display:flex;justify-content:center;align-items:center;gap:1.2rem;margin-top:2.4rem;font-size:.85rem}
+
+  /* Tech stack & tools: logo tiles (left), stacked code cards (right) */
+  .stack{position:relative;z-index:4;background:radial-gradient(60% 70% at 85% 60%,#21170f 0%,rgba(11,9,8,0) 70%),#0b0908;color:var(--cream);padding:clamp(5rem,10vw,8rem) var(--pad)}
+  .st-title{display:flex;align-items:center;gap:1.6rem;margin-bottom:clamp(2.5rem,4vw,3.5rem)}
+  .st-title h2{font-size:clamp(2.2rem,4vw,4rem);white-space:nowrap}
+  .st-title::after{content:'';flex:1;height:1px;background:var(--line)}
+  .st-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(2rem,4vw,4rem);align-items:center}
+  .st-group+.st-group{margin-top:2.2rem}
+  .st-group h3{font-size:clamp(1.15rem,1.5vw,1.4rem);letter-spacing:-.02em;margin-bottom:1rem}
+  .st-grid{list-style:none;display:flex;flex-wrap:wrap;gap:1rem .9rem}
+  .tool{width:76px;display:flex;flex-direction:column;align-items:center;gap:.55rem;text-align:center}
+  .tool-tile{width:68px;height:68px;display:grid;place-items:center;border:1px solid rgba(241,232,218,.2);background:rgba(241,232,218,.02);transition:transform .5s var(--ease),border-color .4s,background .4s}
+  .tool-tile img,.tool-tile svg{width:34px;height:34px;transition:transform .5s var(--ease)}
+  .tool:hover .tool-tile{transform:translateY(-5px);border-color:var(--tan);background:rgba(200,167,124,.08)}
+  .tool:hover .tool-tile img,.tool:hover .tool-tile svg{transform:scale(1.12)}
+  .tool-name{font-size:.8rem;line-height:1.25;color:rgba(241,232,218,.62);transition:color .3s}
+  .tool:hover .tool-name{color:var(--cream)}
+
+  .st-decor{position:relative;height:420px;perspective:1200px}
+  .deco{position:absolute;width:min(330px,80%);background:#1a1512;border:1px solid rgba(241,232,218,.1);border-radius:10px;box-shadow:0 40px 70px -30px rgba(0,0,0,.85);font:13px/1.75 'JetBrains Mono',ui-monospace,Consolas,monospace;color:#d9cfc0}
+  .deco-back{left:4%;top:12%;transform:rotate(-7deg)}
+  .deco-front{left:20%;top:30%;transform:rotate(3deg)}
+  .deco-bar{display:flex;align-items:center;gap:6px;padding:.7rem 1rem;border-bottom:1px solid rgba(241,232,218,.08);font-size:12px;color:rgba(241,232,218,.5)}
+  .deco-bar i{width:9px;height:9px;border-radius:50%;background:#e0573a}
+  .deco-bar i:nth-child(2){background:#d9a441}
+  .deco-bar i:nth-child(3){background:#8fae7c}
+  .deco-bar span{margin-left:.6rem}
+  .deco pre{margin:0;padding:1rem 1.2rem 1.3rem;font:inherit;white-space:pre}
+  .c-ok{color:#8fae7c}.c-com{color:#7b6a5d;font-style:italic}.c-key{color:#c792ea}.c-var{color:#efe2cf}.c-str{color:#e6c07b}
+  .deco-tape{position:absolute;left:26%;top:27%;z-index:3;transform:rotate(-6deg);background:#b3261e;color:#fff4e6;font-family:var(--disp);font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;padding:.45rem 1.4rem;box-shadow:0 10px 20px -10px rgba(0,0,0,.7)}
+  .deco-badge{position:absolute;z-index:4;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fffaf2,#d8d0c4 70%,#b9ae9f);color:#8a5a3c;font-family:var(--disp);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 14px 26px -10px rgba(0,0,0,.8),inset 0 0 0 5px rgba(255,255,255,.4)}
+  .deco-badge::before{content:'';position:absolute;inset:9px;border-radius:50%;border:1px dashed rgba(138,90,60,.45)}
+  .badge-a{right:2%;top:22%;transform:rotate(-14deg)}
+  .badge-b{left:6%;bottom:0;width:70px;height:70px;font-size:.62rem;transform:rotate(10deg)}
+  @media (max-width:1000px){.st-layout{grid-template-columns:1fr}.st-decor{height:400px;max-width:520px;width:100%;margin:0 auto}}
+  @media (max-width:520px){.tool{width:64px}.tool-tile{width:58px;height:58px}.tool-tile img,.tool-tile svg{width:28px;height:28px}.deco{font-size:11.5px}}
+
+  /* Selected work: dark pinned header, then a cream sheet slides over it */
+  .work{position:relative;z-index:4}
+  .wk-head{position:sticky;top:0;z-index:0;height:78vh;height:78svh;overflow:hidden;background:radial-gradient(70% 60% at 45% 110%,#2b1e16 0%,rgba(7,6,5,0) 70%),#070605;color:var(--cream)}
+  .wk-inner{height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3rem;padding:clamp(5rem,11vh,7rem) var(--pad) clamp(2rem,6vh,4rem);transform-origin:50% 0}
+  .wk-copy h2{font-size:clamp(3.6rem,7vw,7rem);letter-spacing:-.045em;margin-bottom:1.6rem}
+  .wk-copy>p{font-size:clamp(1.05rem,1.45vw,1.4rem);line-height:1.45;max-width:34rem;color:rgba(241,232,218,.82)}
+  .wk-meta{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-size:.8rem;margin:1.6rem 0 1.4rem;color:rgba(241,232,218,.78)}
+  .wk-frame{width:clamp(220px,24vw,370px);aspect-ratio:3/4;padding:3px;border:1px solid rgba(241,232,218,.35);overflow:hidden}
+  .wk-frame img{width:100%;height:100%;object-fit:cover}
+  .wk-head .wk-copy>*,.wk-frame{opacity:0}
+  .wk-body{position:relative;z-index:1;background:var(--cream);color:var(--ink);padding:clamp(5rem,9vw,8rem) var(--pad) clamp(6rem,10vw,9rem);box-shadow:0 -40px 80px -40px rgba(0,0,0,.6)}
+  .wk-feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,5vw,5rem)}
+  .wk-feat .ph{background:var(--paper);padding:clamp(.6rem,1vw,1rem);box-shadow:0 30px 60px -30px rgba(42,31,25,.45);overflow:hidden}
+  .wk-feat .ph div{overflow:hidden}
+  .wk-feat img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top;transition:transform 1.2s var(--ease)}
+  .wk-feat:hover img{transform:scale(1.04)}
+  .wk-feat h3{font-size:clamp(1.8rem,2.6vw,2.6rem);letter-spacing:-.035em;margin:.9rem 0 1rem}
+  .wk-feat p{color:var(--mute);font-size:1.02rem;max-width:30rem}
+  .wk-tags{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+  .wk-act{display:flex;align-items:center;gap:1rem;margin-top:1.4rem;font-size:.78rem;color:var(--mute)}
+  .wk-rule{height:1px;background:var(--line-d);margin:clamp(5rem,9vw,8rem) 0 clamp(3rem,5vw,4rem)}
+  .wk-all{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;margin-bottom:clamp(2.5rem,4vw,3.5rem)}
+  .wk-all h2{font-size:clamp(2.4rem,4.4vw,4.4rem)}
+  .wk-all p{color:var(--mute);max-width:20rem;font-size:.95rem}
+  .wk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,2.2vw,2rem)}
+  .wk-card{display:flex;flex-direction:column;background:var(--paper);padding:clamp(.6rem,1vw,.9rem) clamp(.6rem,1vw,.9rem) 1.3rem;box-shadow:0 24px 44px -30px rgba(42,31,25,.5);transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+  .wk-card:hover{transform:translateY(-8px);box-shadow:0 34px 54px -30px rgba(42,31,25,.6)}
+  .wk-card .ph{overflow:hidden}
+  .wk-card img{width:100%;aspect-ratio:10/7;object-fit:cover;object-position:top;transition:transform 1.2s var(--ease)}
+  .wk-card:hover img{transform:scale(1.06)}
+  .wk-card .wk-tags{justify-content:space-between;font-size:.64rem;margin:1.1rem .25rem .6rem}
+  .wk-card h3{font-size:1.32rem;letter-spacing:-.025em;margin:0 .25rem .55rem}
+  .wk-card p{color:var(--mute);font-size:.9rem;margin:0 .25rem;flex:1}
+  .wk-card .wk-foot{display:flex;justify-content:space-between;margin:1.5rem .25rem 0;font-size:.75rem}
+  .wk-card .wk-foot span:last-child{transition:transform .5s var(--ease)}
+  .wk-card:hover .wk-foot span:last-child{transform:translate(3px,-3px)}
+
+  /* Footer: fixed underneath, revealed as the page lifts away */
+  main{position:relative;margin-bottom:100vh;margin-bottom:100svh}
+  .foot{position:fixed;left:0;right:0;bottom:0;height:100vh;height:100svh;z-index:0;background:#060504;display:grid;grid-template-rows:1fr auto;padding:clamp(5rem,12vh,7rem) var(--pad) 1.4rem;visibility:hidden;overflow-y:auto}
+  .f-main{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+  .f-left{align-self:end;font-size:.74rem;opacity:.55;padding-bottom:2rem}
+  .f-right h2{font-size:clamp(2.8rem,5.2vw,5.2rem);margin-bottom:1rem}
+  .f-right>p{color:rgba(241,232,218,.68);max-width:26rem;margin-bottom:2rem}
+  .f-label{font-size:.74rem;opacity:.55}
+  .f-mail{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem 0 1rem;border-bottom:1px solid var(--line);font-family:var(--disp);font-size:clamp(1.2rem,2.4vw,2.3rem);letter-spacing:-.02em}
+  .copy-btn{display:flex;align-items:center;gap:.4rem;font-family:'Instrument Sans',sans-serif;font-size:.75rem;opacity:.75;white-space:nowrap}
+  .copy-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}
+  .f-cta{margin:1.6rem 0 2.4rem;display:flex;gap:.6rem;flex-wrap:wrap}
+  .f-cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .f-cols ul{list-style:none;display:grid;gap:.35rem;margin-top:.7rem}
+  .f-cols a{font-size:1rem}
+  .f-bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem 2rem;border-top:1px solid var(--line);padding-top:1.2rem;font-size:.8rem;color:rgba(241,232,218,.7)}
+
+  .flash{position:fixed;inset:0;z-index:80;background:#fffaf0;opacity:0;pointer-events:none}
+  .pop{position:fixed;left:50%;top:50%;z-index:81;width:min(230px,44vw);padding:8px 8px 30px;background:#f4efe6;color:#5a4a3e;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);pointer-events:none}
+  .pop img{aspect-ratio:4/3;width:100%;object-fit:cover;object-position:top}
+  .pop figcaption{position:absolute;left:10px;bottom:8px;font-size:.68rem}
+
+  @media (max-width:899px){
+    .wk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .wk-feat{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .wk-inner{grid-template-columns:1fr;align-content:center;gap:2rem}
+    .wk-frame{width:46vw;order:-1}
+    .wk-grid{grid-template-columns:1fr}
+    .wk-all{flex-direction:column;gap:1rem}
+    .bgname{top:17vh;font-size:14.5vw}
+    .hud,.polaroid{display:none}
+    .tag{left:1rem;right:1rem;bottom:2rem;max-width:none}
+    .about{left:1rem;right:1rem;width:auto;justify-content:flex-end;padding-bottom:4vh}
+    .about h2{font-size:2rem;margin-bottom:.8rem}
+    .about p{font-size:.92rem;margin-bottom:.6rem}
+    .about p+p{display:none}
+    .facts{margin-top:.6rem}
+    .facts div{padding:.55rem 0}
+    .reel-copy{left:1rem;bottom:2rem}
+    .logo{display:none}
+    .hire{display:none}
+    .tl-line,.tl-dot{left:6px}
+    .tl li,.tl li:nth-child(even){width:100%;margin-left:0;padding:0 0 3.5rem 2.8rem;text-align:left}
+    .tl li::before,.tl li:nth-child(even)::before{left:6px;right:auto;width:1.6rem;transform-origin:left}
+    .deck{height:560px}
+    .card{grid-template-columns:1fr;grid-template-rows:180px 1fr}
+    .f-main{grid-template-columns:1fr}
+    .f-left{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .grain{animation:none}
+  }
+</style>
+</head>
+<body class="loading">
+
+<div class="loader" aria-hidden="true"></div>
+<div class="bgname" aria-hidden="true"><span>K</span><span>E</span><span>N</span><span>T</span>&nbsp;<span>L</span><span>U</span><span>S</span><span>D</span><span>O</span><span>C</span></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="flash" aria-hidden="true"></div>
+
+<a class="logo" href="#top">KENT LUSDOC</a>
+<div class="nav">
+  <nav class="dock" aria-label="Primary">
+    <a class="on" data-k="home" href="#top" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></a>
+    <a data-k="about" href="#about" aria-label="About" title="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg></a>
+    <a data-k="work" href="#work" aria-label="Work" title="Work"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 15l5-4 4 3 3-2 6 4"/></svg></a>
+    <a data-k="journey" href="#journey" aria-label="Journey" title="Journey"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v4a4 4 0 004 4h6"/></svg></a>
+  </nav>
+  <a class="hire" href="#contact"><span data-roll>Hire me</span></a>
+</div>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <span class="anchor" id="about" style="top:85vh"></span>
+    <div class="pin">
+      <img class="fallback" src="../laptop-screen.webp" alt="">
+      <div class="hud" aria-hidden="true">
+        <div class="ruler"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
+        <div class="ruler-lbl"><span>-2</span><span>0</span><span>+2</span></div>
+        <div class="readout"><span>FPS <b class="fps">60</b></span><span>W <b class="vw">0</b></span><span>DPR <b class="dpr">1</b></span></div>
+        <p>Hover the laptop, then click to ship a build.</p>
+      </div>
+      <div class="tag">
+        <span class="small tag-role">Web Developer &middot; Open to remote work</span>
+        <h1>Every Pixel, <em>a Purpose.</em></h1>
+        <p>Web Developer &amp; Admin at 3XB Corporate, managing 10+ websites. I build for real estate, clinics, law offices and local business.</p>
+        <a class="btn" href="#work"><span data-roll>See the work</span></a>
+      </div>
+      <div class="about">
+        <h2>A Developer of<br>Websites <em>that Work.</em></h2>
+        <p>I&rsquo;m Kent, a BS Information Technology graduate from STI College Santa Rosa. I turn ideas into websites and web apps that look refined, load cleanly and are easy to use.</p>
+        <p>Today I manage 10+ websites as Web Developer &amp; Admin at 3XB Corporate, and build for clients in the US, Australia, the Philippines and Dubai.</p>
+        <dl class="facts">
+          <div><dt>Based in</dt><dd>Santa Rosa City, Laguna, PH</dd></div>
+          <div><dt>Building since</dt><dd>2022</dd></div>
+          <div><dt>Stack</dt><dd>React, Laravel, .NET, WordPress</dd></div>
+          <div><dt>Available for</dt><dd>Freelance &amp; remote work</dd></div>
+        </dl>
+      </div>
+      <figure class="polaroid">
+        <img src="../kent-worldcity.webp" alt="Kent holding a laptop in front of the World City sign">
+        <figcaption>Kent, World City 2026</figcaption>
+      </figure>
+      <div class="reel-copy">
+        <span class="small">Selected frames</span>
+        <h2>Twenty-plus sites,<br>2022 to now.</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="work" id="work" aria-labelledby="w-title">
+    <div class="wk-head">
+      <div class="wk-inner">
+        <div class="wk-copy">
+          <h2 id="w-title">Work</h2>
+          <p>Websites from behind the keyboard. The briefs, the builds and the launches that made each one worth it.</p>
+          <div class="wk-meta"><span>10 projects</span><span>Built by Kent Lusdoc</span><span>Santa Rosa, PH</span></div>
+          <a class="btn" href="#wk-latest"><span data-roll>See the latest</span></a>
+        </div>
+        <figure class="wk-frame"><img src="../kent-worldcity.webp" alt="Kent holding a laptop in front of the World City sign"></figure>
+      </div>
+    </div>
+    <div class="wk-body light">
+      <article class="wk-feat" id="wk-latest"></article>
+      <div class="wk-rule" aria-hidden="true"></div>
+      <div class="wk-all">
+        <h2>All Projects</h2>
+        <p>From real estate in Dubai to dental clinics in Australia. Live sites and work in progress.</p>
+      </div>
+      <div class="wk-grid"></div>
+    </div>
+  </section>
+
+  <section class="sec light journey" id="journey" aria-labelledby="j-title">
+    <div class="j-head">
+      <h2 id="j-title">The Journey So Far</h2>
+      <span>Newest first</span>
+    </div>
+    <div class="tl">
+      <div class="tl-line" aria-hidden="true"></div>
+      <div class="tl-dot" aria-hidden="true"></div>
+      <ol>
+        <li><h3>2026 October</h3><p>Web Developer &amp; Admin at 3XB Corporate, US. Managing 10+ websites with WordPress, Shopify and PHP.</p></li>
+        <li><h3>2026 July</h3><p>Web Developer &amp; Admin for Skyline Dental, Australia. Built and managed 4+ clinic websites.</p></li>
+        <li><h3>2026 January</h3><p>Full Stack Developer Intern at Worldcity Real Estate. Built the Philippines and Dubai platforms with React, Node.js and Supabase.</p></li>
+        <li><h3>2025</h3><p>Recognised at IGNITE HACKathon 2025 by the City Youth Development Office, Santa Rosa.</p></li>
+        <li><h3>2023 June</h3><p>Linux System Administration course with the Linux Professional Institute.</p></li>
+        <li><h3>2022</h3><p>Started a BS in Information Technology at STI College Santa Rosa (2022&ndash;2026), and my first freelance web projects.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="stack" id="stack" aria-labelledby="st-title">
+    <div class="st-title"><h2 id="st-title">Tech Stack &amp; Tools</h2></div>
+    <div class="st-layout">
+      <div class="st-groups"></div>
+      <div class="st-decor" aria-hidden="true">
+        <div class="deco deco-back">
+          <div class="deco-bar"><i></i><i></i><i></i><span>terminal</span></div>
+<pre>$ npm run build
+<span class="c-ok">&#10003;</span> compiled in 2.4s
+$ git push origin main
+<span class="c-ok">&#10003;</span> deployed to vercel
+$ _</pre>
+        </div>
+        <span class="deco-tape">Open to work</span>
+        <div class="deco deco-front">
+          <div class="deco-bar"><i></i><i></i><i></i><span>kent.ts</span></div>
+<pre><span class="c-com">// what I bring to your team</span>
+<span class="c-key">const</span> <span class="c-var">kent</span> = {
+  role: <span class="c-str">"Full Stack Dev"</span>,
+  frontend: [<span class="c-str">"React"</span>, <span class="c-str">"Vue"</span>],
+  backend: [<span class="c-str">"Laravel"</span>, <span class="c-str">".NET"</span>],
+  cms: [<span class="c-str">"WordPress"</span>, <span class="c-str">"Shopify"</span>],
+  remote: <span class="c-key">true</span>,
+  available: <span class="c-key">true</span>,
+};</pre>
+        </div>
+        <span class="deco-badge badge-a">Hire me</span>
+        <span class="deco-badge badge-b">Hire me</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec light rec" aria-labelledby="rec-title">
+    <h2 id="rec-title">Recognition</h2>
+    <p>Competitions and courses along the way. Click the deck for the next one.</p>
+    <div class="deck">
+      <article class="card"><div class="pic"><img src="../CodeFest_Certificate.webp" alt="CodeFest 3rd runner-up certificate" loading="lazy"></div>
+        <div class="body"><span class="small">Competition</span><h3>3rd Runner-up, CodeFest</h3><p>Built a working mobile app in a 5-hour team competition. Android Studio, Java and SQLite.</p><cite>CodeFest, mobile application competition</cite></div></article>
+      <article class="card"><div class="pic"><img src="../CodingBee_Certificate.jpg" alt="CodingBee 2nd runner-up certificate" loading="lazy"></div>
+        <div class="body"><span class="small">Competition</span><h3>2nd Runner-up, CodingBee</h3><p>Solved OOP problems against local schools under time pressure, in Java and C#.</p><cite>CodingBee programming competition</cite></div></article>
+      <article class="card"><div class="pic"><img src="../Lusdoc_Hackaton%20(1).png" alt="IGNITE HACKathon 2025 certificate" loading="lazy"></div>
+        <div class="body"><span class="small">Hackathon</span><h3>Certificate of Appreciation</h3><p>For presence and support during IGNITE HACKathon 2025.</p><cite>City Youth Development Office, Santa Rosa, Laguna</cite></div></article>
+      <article class="card"><div class="pic lpi">LPI</div>
+        <div class="body"><span class="small">Course</span><h3>System Administration</h3><p>Completed coursework in Linux system administration.</p><cite>Linux Professional Institute, June 2023</cite></div></article>
+    </div>
+    <div class="deck-ui"><span class="deck-count">01 / 04</span><button class="btn deck-next" type="button"><span data-roll>Next card</span></button></div>
+  </section>
+</main>
+
+<footer class="foot" id="contact">
+  <div class="f-main">
+    <p class="f-left">Hover the laptop, then click to ship a build.</p>
+    <div class="f-right">
+      <h2>Say Hello</h2>
+      <p>Freelance builds, redesigns and remote roles. Tell me about the site you need.</p>
+      <span class="f-label">Write directly</span>
+      <div class="f-mail"><a href="mailto:kentjocellusdoc@gmail.com">kentjocellusdoc@gmail.com</a>
+        <button class="copy-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V4H4v12h4"/></svg><span>Copy</span></button></div>
+      <div class="f-cta">
+        <a class="btn" href="mailto:kentjocellusdoc@gmail.com"><span data-roll>Email me</span></a>
+        <a class="btn" href="../Kent_Jocel_Lusdoc_Resume.pdf" download><span data-roll>Download resume</span></a>
+      </div>
+      <div class="f-cols">
+        <div><span class="f-label">Explore</span><ul>
+          <li><a href="#top"><span data-roll>Home</span></a></li>
+          <li><a href="#about"><span data-roll>About</span></a></li>
+          <li><a href="#work"><span data-roll>Work</span></a></li>
+          <li><a href="#journey"><span data-roll>Journey</span></a></li>
+        </ul></div>
+        <div><span class="f-label">Follow</span><ul>
+          <li><a href="https://github.com/kikenTheGreat" target="_blank" rel="noopener"><span data-roll>GitHub</span></a></li>
+          <li><a href="https://www.linkedin.com/in/kent-jocel-lusdoc-b43a72363/" target="_blank" rel="noopener"><span data-roll>LinkedIn</span></a></li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+  <div class="f-bar">
+    <span>&copy; 2026 Kent Jocel Lusdoc</span>
+    <span>Santa Rosa, Laguna</span>
+    <span>Built from scratch</span>
+    <a href="#top"><span data-roll>Back to top</span></a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module">
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const src = name => `../${name}.webp`;
+
+const PROJECTS = [
+  { img: 'wcg-dubai', name: 'World City Real Estate Dubai', kind: 'Real estate', stack: 'React · Supabase', url: 'https://worldcityrealestate.com/', text: 'Property listings and inquiry forms for the Dubai market.' },
+  { img: 'dilleen', name: 'Dilleen Dental', kind: 'Dental', stack: 'WordPress', url: 'https://dilleendental.com.au/', text: 'Services, team and online booking, built for local patients.' },
+  { img: 'manguiob-thumbnail', name: 'Manguiob Law', kind: 'Law', stack: 'SEO · GBP', url: 'https://manguioblaw-copy.vercel.app/', text: 'Boutique law office site with SEO and a Google Business Profile.' },
+  { img: 'rentcar', name: 'RentCar', kind: 'Car rental', stack: 'PHP · MySQL', url: 'https://car-rental-eight-lime.vercel.app/', text: 'Vehicle listings and online booking.' },
+  { img: 'coralcoast', name: 'Coral Coast Dental', kind: 'Dental · in progress', stack: 'GSAP · PHP', url: 'https://coral-coast-mu.vercel.app/', text: 'Animated dental practice site with easy booking.' },
+  { img: 'solar', name: 'Solar Power Energy Corp.', kind: 'Energy', stack: 'PHP · MySQL', url: 'https://solarpower.com.ph/', text: 'Corporate site for a solar energy company.' },
+  { img: 'wcg-ph', name: 'World City Real Estate PH', kind: 'Real estate', stack: 'React', text: 'Curated property showcases for the Philippine market.' },
+  { img: 'helmsandwhite', name: 'Helms & White Dental', kind: 'Dental', stack: 'Web', text: 'Clear calls to action for new and returning patients.' },
+  { img: 'acclaim', name: 'Acclaim Dental Redesign', kind: 'Dental', stack: 'Redesign', text: 'Services and appointment booking front and centre.' },
+  { img: 'milyan', name: 'Milyan Solar Power', kind: 'Energy · in progress', stack: 'Web', text: 'For homeowners looking to cut electricity bills.' }
+];
+
+gsap.registerPlugin(ScrollTrigger);
+history.scrollRestoration = 'manual';
+scrollTo(0, 0);
+
+// Hover-roll labels
+$$('[data-roll]').forEach(el => {
+  const t = el.textContent.trim();
+  el.className = 'roll';
+  el.innerHTML = `<span data-t="${t}">${t}</span>`;
+});
+
+// Smooth scrolling
+let lenis = null;
+if (!reduced && window.Lenis) {
+  lenis = new Lenis({ lerp: 0.085 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.stop();
+}
+const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
+const goTo = target => {
+  const y = target === 'end' ? maxScroll() : target === 0 ? 0 : target.getBoundingClientRect().top + scrollY;
+  lenis ? lenis.scrollTo(y, { duration: 1.8 }) : scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+};
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href');
+  e.preventDefault();
+  if (id === '#top') return goTo(0);
+  if (id === '#contact') return goTo('end');
+  const t = $(id);
+  if (t) goTo(t);
+}));
+
+// Shared state read by the 3D scene. x/y are fractions of the half viewport.
+const pose = { x: 0, y: -0.2, s: 1.12, ry: -0.42, drop: 1, lid: 0, strip: 0, spin: 0, out: 0 };
+const state = { footW: 0 };
+const narrow = () => innerWidth / innerHeight < 1;
+
+// ---------- Hero scroll scene ----------
+const heroTL = gsap.timeline({
+  defaults: { ease: 'none' },
+  scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: reduced ? true : 1, invalidateOnRefresh: true }
+});
+heroTL
+  .to('.bgname', { yPercent: -45, opacity: 0, duration: 1 }, 0)
+  .to('.hud, .tag', { opacity: 0, y: -30, duration: 0.7 }, 0)
+  .to(pose, { x: () => narrow() ? 0 : 0.4, y: () => narrow() ? 0.5 : 0.12, s: () => narrow() ? 0.62 : 0.8, ry: -0.8, duration: 1.4, ease: 'power1.inOut' }, 0)
+  .fromTo('.about > *', { opacity: 0, y: 50 }, { opacity: 1, y: 0, stagger: 0.12, duration: 0.8 }, 1)
+  .to(pose, { ry: -0.32, duration: 2.4 }, 1.4)
+  .fromTo('.polaroid', { opacity: 0, y: -160, rotation: -18 }, { opacity: 1, y: 0, rotation: 5, duration: 1, ease: 'power2.out' }, 2)
+  .to('.about > *', { opacity: 0, y: -50, stagger: 0.06, duration: 0.7 }, 3.9)
+  .to('.polaroid', { x: () => innerWidth * 0.4, y: -90, rotation: 28, opacity: 0, duration: 0.9, ease: 'power1.in' }, 3.9)
+  .to(pose, { x: 0, y: 0, s: () => narrow() ? 0.5 : 0.72, ry: 0.5, duration: 1.2, ease: 'power1.inOut' }, 4)
+  .to(pose, { strip: 1, duration: 2.6 }, 4.8)
+  .to(pose, { spin: Math.PI * 1.4, duration: 4.4 }, 4.8)
+  .fromTo('.reel-copy', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6 }, 5.2)
+  .to('.reel-copy', { opacity: 0, y: -30, duration: 0.6 }, 8.6)
+  .to(pose, { out: 1, duration: 1.2, ease: 'power1.in' }, 8.6)
+  .to(pose, { s: () => narrow() ? 0.62 : 0.95, ry: -0.3, y: -0.08, duration: 1.2 }, 8.6)
+  .to({}, { duration: 0.4 }, 9.8);
+
+const nav = $('.nav'), logo = $('.logo');
+ScrollTrigger.create({ trigger: '.hero', start: 'top+=120 top', end: 'max', toggleClass: { targets: [nav, logo], className: 'show' } });
+
+const setNav = k => $$('.dock a').forEach(a => a.classList.toggle('on', a.dataset.k === k));
+[
+  { trigger: '.hero', start: 'top top', end: () => '+=' + innerHeight * 0.6, k: 'home' },
+  { trigger: '.hero', start: () => 'top+=' + innerHeight * 0.6 + ' top', end: 'bottom center', k: 'about' },
+  { trigger: '.journey', start: 'top center', end: 'bottom center', k: 'journey' },
+  { trigger: '.stack', start: 'top center', endTrigger: '.rec', end: 'bottom center', k: '' },
+  { trigger: '.work', start: 'top center', end: 'bottom center', k: 'work' }
+].forEach(({ k, ...cfg }) => ScrollTrigger.create({ ...cfg, refreshPriority: -1, invalidateOnRefresh: true, onToggle: self => self.isActive && setNav(k) }));
+
+// HUD: live readouts and a ruler that follows the pointer
+const fpsEl = $('.fps'), vwEl = $('.vw');
+$('.dpr').textContent = Math.round(devicePixelRatio * 10) / 10;
+let frames = 0, lastFps = performance.now();
+gsap.ticker.add(() => {
+  frames++;
+  const now = performance.now();
+  if (now - lastFps > 500) { fpsEl.textContent = Math.round(frames * 1000 / (now - lastFps)); frames = 0; lastFps = now; }
+});
+const setW = () => { vwEl.textContent = innerWidth; };
+setW(); addEventListener('resize', setW);
+const needle = $('.ruler b');
+let mx = 0, my = 0;
+addEventListener('pointermove', e => {
+  mx = e.clientX / innerWidth - 0.5;
+  my = e.clientY / innerHeight - 0.5;
+  needle.style.left = (50 + mx * 100) + '%';
+}, { passive: true });
+
+// Footer reveal, measured every frame
+const foot = $('.foot'), fMain = $('.f-main');
+gsap.ticker.add(() => {
+  const w = clamp((scrollY - (maxScroll() - innerHeight)) / innerHeight, 0, 1);
+  if (w === state.footW) return;
+  state.footW = w;
+  foot.style.visibility = w > 0 ? 'visible' : 'hidden';
+  fMain.style.transform = `translateY(${(1 - w) * -18}vh)`;
+  if (w > 0.6) setNav('');
+});
+
+// ---------- Journey ----------
+const tl = $('.tl'), tlDot = $('.tl-dot'), tlItems = $$('.tl li');
+if (reduced) {
+  gsap.set('.tl-line', { scaleY: 1 });
+  tlDot.style.top = '100%';
+  tlItems.forEach(li => li.classList.add('on'));
+} else {
+  gsap.fromTo('.tl-line', { scaleY: 0 }, { scaleY: 1, ease: 'none',
+    scrollTrigger: { trigger: tl, start: 'top 65%', end: 'bottom 65%', scrub: true,
+      onUpdate: self => {
+        const reach = self.progress * tl.offsetHeight;
+        tlDot.style.top = reach + 'px';
+        tlItems.forEach(li => li.classList.toggle('on', reach > li.offsetTop + 8));
+      } } });
+}
+
+// ---------- Tech stack & tools ----------
+{
+  const dev = n => `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${n}/${n}-original.svg`;
+  const si = n => `https://cdn.simpleicons.org/${n}`;
+  const store = '<svg viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="1.8" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9M4 9h16M4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0A2.7 2.7 0 0020 9M5 12v8h14v-8M10 20v-4h4v4"/></svg>';
+  const GROUPS = [
+    ['Front End', [['HTML', dev('html5')], ['CSS', dev('css3')], ['TypeScript', dev('typescript')], ['React', dev('react')], ['Vue.js', dev('vuejs')], ['Tailwind', dev('tailwindcss')], ['Bootstrap', dev('bootstrap')]]],
+    ['Back End & Database', [['PHP', dev('php')], ['Laravel', dev('laravel')], ['Node.js', dev('nodejs')], ['C#', dev('csharp')], ['.NET', dev('dotnetcore')], ['MySQL', dev('mysql')], ['SQL Server', dev('microsoftsqlserver')], ['Supabase', dev('supabase')]]],
+    ['CMS, E-commerce & SEO', [['WordPress', si('wordpress')], ['Shopify', si('shopify')], ['Yoast SEO', si('yoast')], ['Search Console', si('googlesearchconsole')], ['Analytics', si('googleanalytics')], ['Business Profile', store]]],
+    ['Developer Tools', [['VS Code', dev('vscode')], ['Git', dev('git')], ['GitHub', si('github/white')], ['Docker', dev('docker')], ['Vercel', si('vercel/white')], ['Cloudflare', dev('cloudflare')], ['Jira', dev('jira')]]]
+  ];
+  const esc = t => t.replace(/&/g, '&amp;');
+  $('.st-groups').innerHTML = GROUPS.map(([title, tools]) => `
+    <div class="st-group"><h3>${esc(title)}</h3><ul class="st-grid">${tools.map(([name, icon]) => `
+      <li class="tool"><span class="tool-tile">${icon.startsWith('<') ? icon : `<img src="${icon}" alt="" width="34" height="34" loading="lazy" decoding="async">`}</span><span class="tool-name">${esc(name)}</span></li>`).join('')}
+    </ul></div>`).join('');
+
+  if (!reduced) {
+    $$('.st-group').forEach(g => gsap.from(g.querySelectorAll('h3, .tool'), { opacity: 0, y: 26, stagger: 0.04, duration: 0.8, ease: 'power3.out',
+      scrollTrigger: { trigger: g, start: 'top 85%' } }));
+    gsap.from('.st-decor > *', { opacity: 0, y: 80, stagger: 0.12, duration: 1.2, ease: 'back.out(1.4)',
+      scrollTrigger: { trigger: '.st-decor', start: 'top 80%' } });
+    // Gentle float on the cards, slow spin on the badges, and a tilt that follows the scroll
+    gsap.to('.deco-front', { yPercent: -4, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to('.deco-back', { yPercent: 3, duration: 3.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to('.deco-badge', { rotation: '+=360', duration: 26, ease: 'none', repeat: -1 });
+    gsap.fromTo('.st-decor', { rotateX: 8, rotateY: -10 }, { rotateX: -4, rotateY: 6, ease: 'none',
+      scrollTrigger: { trigger: '.stack', start: 'top bottom', end: 'bottom top', scrub: true } });
+  }
+}
+
+// ---------- Recognition deck ----------
+const deck = $('.deck'), order = $$('.card', deck), deckCount = $('.deck-count');
+const deckTotal = order.length;
+let shown = 0, flying = false;
+const place = (dur = 0.8) => order.forEach((c, k) => gsap.to(c, {
+  y: -k * 16, rotation: k === 0 ? 0 : (k % 2 ? -2.2 : 2.2) * Math.min(k, 2), scale: 1 - k * 0.035, zIndex: order.length - k,
+  duration: dur, ease: 'power3.out' }));
+place(0);
+function nextCard() {
+  if (flying) return;
+  flying = true;
+  const top = order.shift();
+  shown = (shown + 1) % deckTotal;
+  deckCount.textContent = `${String(shown + 1).padStart(2, '0')} / 0${deckTotal}`;
+  gsap.to(top, { x: -Math.min(innerWidth * 0.55, 680), y: -70, rotation: -14, duration: reduced ? 0.01 : 0.5, ease: 'power2.in',
+    onComplete: () => {
+      order.push(top);
+      place(reduced ? 0 : 0.8);
+      gsap.to(top, { x: 0, duration: reduced ? 0 : 0.8, ease: 'power3.out', onComplete: () => { flying = false; } });
+    } });
+}
+deck.addEventListener('click', nextCard);
+$('.deck-next').addEventListener('click', nextCard);
+
+// ---------- Selected work: featured project + grid ----------
+{
+  const [feat, ...rest] = PROJECTS;
+  const link = (p, inner, cls) => p.url
+    ? `<a class="${cls}" href="${p.url}" target="_blank" rel="noopener">${inner}</a>`
+    : `<div class="${cls}">${inner}</div>`;
+  $('.wk-feat').innerHTML = `
+    <div class="ph"><div><img src="${src(feat.img)}" alt="${feat.name} website" loading="lazy"></div></div>
+    <div class="wk-feat-copy">
+      <div class="wk-tags"><span>Latest</span><span>/ ${feat.kind}</span><span>${feat.stack}</span></div>
+      <h3>${feat.name}</h3>
+      <p>${feat.text} Built during my internship at Worldcity Real Estate with React, Node.js and Supabase.</p>
+      <div class="wk-act"><a class="btn" href="${feat.url}" target="_blank" rel="noopener"><span data-roll>Visit the site</span></a><span>Live</span></div>
+    </div>`;
+  $('.wk-grid').innerHTML = rest.map(p => link(p, `
+    <div class="ph"><img src="${src(p.img)}" alt="${p.name} website" loading="lazy"></div>
+    <div class="wk-tags"><span>/ ${p.kind}</span><span>${p.stack}</span></div>
+    <h3>${p.name}</h3><p>${p.text}</p>
+    <div class="wk-foot"><span>${p.url ? 'Live site' : /progress/.test(p.kind) ? 'In progress' : ''}</span><span>${p.url ? '&#8599;' : ''}</span></div>`, 'wk-card')).join('');
+  $$('.wk-feat [data-roll]').forEach(el => { const t = el.textContent.trim(); el.className = 'roll'; el.innerHTML = `<span data-t="${t}">${t}</span>`; });
+
+  // Header: content rises in, then shrinks and dims as the cream sheet covers it
+  gsap.to('.wk-copy > *, .wk-frame', { opacity: 1, y: 0, stagger: 0.1, duration: 1.1, ease: 'power3.out',
+    startAt: { y: 40 }, scrollTrigger: { trigger: '.wk-head', start: 'top 60%' } });
+  gsap.to('.wk-inner', { scale: 0.92, opacity: 0.35, ease: 'none',
+    scrollTrigger: { trigger: '.wk-body', start: 'top bottom', end: 'top top', scrub: true } });
+  gsap.from('.wk-feat > *', { opacity: 0, y: 60, stagger: 0.12, duration: 1.1, ease: 'power3.out',
+    scrollTrigger: { trigger: '.wk-feat', start: 'top 75%' } });
+  ScrollTrigger.batch('.wk-card', { start: 'top 88%', once: true,
+    onEnter: els => gsap.fromTo(els, { opacity: 0, y: 70 }, { opacity: 1, y: 0, stagger: 0.1, duration: 1.1, ease: 'power3.out' }) });
+  gsap.set('.wk-card', { opacity: 0 });
+}
+
+// ---------- Footer ----------
+$('.copy-btn').addEventListener('click', async e => {
+  const label = e.currentTarget.querySelector('span');
+  try { await navigator.clipboard.writeText('kentjocellusdoc@gmail.com'); label.textContent = 'Copied'; }
+  catch { label.textContent = 'Press Ctrl+C'; }
+  setTimeout(() => { label.textContent = 'Copy'; }, 1800);
+});
+
+// ---------- "Ship a build": flash, then a print of a project ----------
+const flash = $('.flash');
+let shipIndex = 0;
+function ship() {
+  const p = PROJECTS[shipIndex++ % PROJECTS.length];
+  gsap.fromTo(flash, { opacity: 0.85 }, { opacity: 0, duration: 0.7, ease: 'power2.out' });
+  const el = document.createElement('figure');
+  el.className = 'pop';
+  el.innerHTML = `<img src="${src(p.img)}" alt=""><figcaption>${p.name}</figcaption>`;
+  document.body.append(el);
+  const r = (Math.random() - 0.5) * 18;
+  gsap.timeline({ onComplete: () => el.remove() })
+    .fromTo(el, { xPercent: -50, yPercent: -50, scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, rotation: r * 0.3, duration: 0.55, ease: 'back.out(1.6)' })
+    .to(el, { x: () => innerWidth * 0.33, y: () => innerHeight * 0.27, scale: 0.5, rotation: r, duration: 0.8, ease: 'power3.inOut' }, '+=0.5')
+    .to(el, { opacity: 0, y: '+=40', duration: 0.6 }, '+=1.6');
+}
+
+// ---------- 3D: a laptop built from primitives, plus a film reel of projects ----------
+const hero = $('.hero');
+async function initThree() {
+  const THREE = await import('three');
+  const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+  const { RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js');
+  const canvas = $('#stage');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+  const DIST = 11;
+  camera.position.set(0, 1.4, DIST);
+  camera.lookAt(0, 0, 0);
+  const key = new THREE.DirectionalLight(0xffdcb4, 2.4);
+  key.position.set(4, 6, 5);
+  const rim = new THREE.DirectionalLight(0xc8a77c, 2);
+  rim.position.set(-5, 2, -4);
+  scene.add(key, rim, new THREE.AmbientLight(0x3a2618, 0.8));
+
+  const canvasTexture = (w, h, draw) => {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    draw(c.getContext('2d'));
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  };
+
+  // Laptop
+  const shell = new THREE.MeshStandardMaterial({ color: 0x86735f, metalness: 0.85, roughness: 0.32 });
+  const keyMat = new THREE.MeshStandardMaterial({ color: 0x15100c, roughness: 0.75, metalness: 0.1 });
+  const padMat = new THREE.MeshStandardMaterial({ color: 0x6d5c4b, metalness: 0.8, roughness: 0.45 });
+  const mesh = (geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); return m; };
+  const rig = new THREE.Group();
+  const laptop = new THREE.Group();
+  laptop.add(mesh(new RoundedBoxGeometry(3.2, 0.12, 2.15, 4, 0.05), shell));
+  const keyGeo = new THREE.BoxGeometry(0.19, 0.03, 0.18);
+  for (let r = 0; r < 5; r++)
+    for (let c = 0; c < 13; c++)
+      laptop.add(mesh(keyGeo, keyMat, -1.32 + c * 0.22, 0.06, -0.78 + r * 0.22));
+  laptop.add(mesh(new THREE.BoxGeometry(1.1, 0.01, 0.58), padMat, 0, 0.06, 0.66));
+  const hinge = new THREE.Group();
+  hinge.position.set(0, 0.06, -1.07);
+  hinge.add(mesh(new RoundedBoxGeometry(3.2, 0.07, 2.1, 4, 0.03), shell, 0, 0.035, 1.05));
+  const logoDot = mesh(new THREE.CircleGeometry(0.13, 40), new THREE.MeshBasicMaterial({ color: 0xe9d6b8, toneMapped: false }), 0, 0.071, 1.05);
+  logoDot.rotation.x = -Math.PI / 2;
+  hinge.add(logoDot);
+  const code = canvasTexture(1280, 820, g => {
+    g.fillStyle = '#100c0a'; g.fillRect(0, 0, 1280, 820);
+    g.fillStyle = '#1b1511'; g.fillRect(0, 0, 1280, 50);
+    ['#e0573a', '#d9a441', '#8fae7c'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(30 + i * 28, 25, 8, 0, 7); g.fill(); });
+    g.fillStyle = '#c8a77c'; g.font = '500 22px monospace'; g.fillText('kent-lusdoc / portfolio / index.html', 140, 32);
+    g.fillStyle = '#16110e'; g.fillRect(0, 50, 230, 770);
+    for (let i = 0; i < 14; i++) { g.fillStyle = i === 3 ? '#c8a77c' : '#3a2d24'; g.fillRect(28 + (i % 3 ? 18 : 0), 86 + i * 40, 110 + (i * 37) % 70, 12); }
+    const cols = ['#c8a77c', '#efe2cf', '#8a7a6c', '#d98b5f', '#9fb39a'];
+    for (let i = 0; i < 17; i++) {
+      g.fillStyle = '#4a3a2f'; g.font = '18px monospace'; g.fillText(String(i + 1).padStart(2, ' '), 252, 98 + i * 42);
+      let x = 300 + [0, 1, 2, 2, 1, 0][i % 6] * 46;
+      for (let j = 0; j < 2 + (i % 3); j++) {
+        const w = 60 + ((i * 53 + j * 97) % 180);
+        g.fillStyle = cols[(i + j) % cols.length];
+        g.fillRect(x, 86 + i * 42, w, 13);
+        x += w + 22;
+      }
+    }
+  });
+  code.anisotropy = 8;
+  const screen = mesh(new THREE.PlaneGeometry(2.96, 1.9), new THREE.MeshBasicMaterial({ map: code, toneMapped: false }), 0, -0.004, 1.07);
+  screen.rotation.x = Math.PI / 2;
+  const bezel = mesh(new THREE.PlaneGeometry(3.12, 2.04), new THREE.MeshStandardMaterial({ color: 0x080605, roughness: 0.35 }), 0, -0.002, 1.05);
+  bezel.rotation.x = Math.PI / 2;
+  hinge.add(bezel, screen);
+  laptop.add(hinge);
+  laptop.position.y = -0.75;
+  rig.add(laptop);
+  scene.add(rig);
+
+  // Film reel: one curved frame per mesh, on a helix around the laptop
+  const images = {};
+  const loadImg = name => images[name] ??= new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src(name); });
+  const FR = 16, R = 3.1, H = 1.16, TURNS = 1.2, RISE = 2.3, SEG = 14;
+  const total = TURNS * Math.PI * 2;
+  const reelG = new THREE.Group();
+  scene.add(reelG);
+  const helix = (a0, a1) => {
+    const pos = [], uv = [], idx = [];
+    for (let j = 0; j <= SEG; j++) {
+      const t = j / SEG, a = a0 + (a1 - a0) * t, y = (a / total - 0.5) * RISE;
+      const x = R * Math.sin(a), z = R * Math.cos(a);
+      pos.push(x, y - H / 2, z, x, y + H / 2, z);
+      uv.push(t, 0, t, 1);
+      if (j < SEG) { const b = j * 2; idx.push(b, b + 2, b + 1, b + 1, b + 2, b + 3); }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx);
+    return g;
+  };
+  const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+  const reelMats = [];
+  for (let i = 0; i < FR; i++) {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 404;
+    const g = c.getContext('2d');
+    const paint = img => {
+      g.fillStyle = '#17110d'; g.fillRect(0, 0, 512, 404);
+      g.fillStyle = '#efe5d4';
+      for (let k = 0; k < 8; k++) { rr(g, 15 + k * 64, 10, 34, 24, 5); rr(g, 15 + k * 64, 370, 34, 24, 5); }
+      const ix = 8, iy = 44, iw = 496, ih = 296;
+      if (img) {
+        const s = Math.max(iw / img.width, ih / img.height);
+        g.save(); g.beginPath(); g.rect(ix, iy, iw, ih); g.clip();
+        g.drawImage(img, ix + (iw - img.width * s) / 2, iy, img.width * s, img.height * s);
+        g.restore();
+      } else { g.fillStyle = '#2a201a'; g.fillRect(ix, iy, iw, ih); }
+      g.fillStyle = '#d98b5f'; g.font = '600 15px monospace';
+      g.fillText(`KL 2026   ${String(i + 1).padStart(2, '0')}A`, 16, 359);
+    };
+    paint(null);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    loadImg(PROJECTS[i % PROJECTS.length].img).then(img => { paint(img); tex.needsUpdate = true; });
+    const mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, transparent: true, toneMapped: false });
+    reelMats.push(mat);
+    const m = new THREE.Mesh(helix(i / FR * total, (i + 1) / FR * total), mat);
+    reelG.add(m);
+  }
+
+  const resize = () => {
+    const w = innerWidth, h = innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.zoom = Math.min(1, camera.aspect / 1.3);
+    camera.updateProjectionMatrix();
+  };
+  addEventListener('resize', resize);
+  resize();
+
+  // Hover + click on the laptop
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  let hover = false, pointerMoved = false, hs = 1;
+  addEventListener('pointermove', e => { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); pointerMoved = true; }, { passive: true });
+  addEventListener('click', e => {
+    if (hover && !e.target.closest('a, button, .deck')) ship();
+  });
+
+  let smx = 0, smy = 0;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  renderer.setAnimationLoop(time => {
+    const fw = state.footW;
+    const active = hero.getBoundingClientRect().bottom > 0 || fw > 0;
+    canvas.style.visibility = active ? 'visible' : 'hidden';
+    if (!active) { if (hover) { hover = false; document.body.style.cursor = ''; } return; }
+    smx += ((reduced ? 0 : mx) - smx) * 0.06;
+    smy += ((reduced ? 0 : my) - smy) * 0.06;
+    const halfH = Math.tan(THREE.MathUtils.degToRad(15)) * DIST / camera.zoom;
+    const halfW = halfH * camera.aspect;
+
+    let x, y, s, ry;
+    if (fw > 0) {
+      const n = narrow();
+      x = n ? 0 : -0.45; y = (n ? -2 : -0.05) - (1 - easeOut(fw)) * 1.2; s = 0.95; ry = 0.55;
+    } else {
+      x = pose.x; y = pose.y - pose.drop * 1.4; s = pose.s; ry = pose.ry;
+    }
+    hs += ((hover ? 1.045 : 1) - hs) * 0.12;
+    rig.position.set(x * halfW, y * halfH + (reduced ? 0 : Math.sin(time / 1400) * 0.05), 0);
+    rig.scale.setScalar(s * hs);
+    rig.rotation.set(0.14 + smy * 0.14, ry + smx * 0.5, 0);
+    hinge.rotation.x = -(0.03 + easeOut(fw > 0 ? 1 : pose.lid) * 1.78);
+
+    const showReel = fw === 0 && pose.strip > 0 && pose.out < 1;
+    reelG.visible = showReel;
+    if (showReel) {
+      const pr = pose.strip * FR;
+      reelG.children.forEach((m, i) => {
+        const local = clamp(pr - i, 0, 1);
+        m.visible = local > 0;
+        m.geometry.setDrawRange(0, Math.ceil(local * SEG) * 6);
+      });
+      reelMats.forEach(m => { m.opacity = 1 - pose.out; });
+      reelG.rotation.set(0.12, pose.spin + (reduced ? 0 : time * 0.00006), 0.14);
+      reelG.scale.setScalar(1 + pose.out * 0.7);
+      reelG.position.y = pose.out * 2.2;
+    }
+
+    if (pointerMoved || hover) {
+      pointerMoved = false;
+      ray.setFromCamera(ndc, camera);
+      const hit = (fw === 0 || fw > 0.6) && ray.intersectObject(laptop, true).length > 0;
+      if (hit !== hover) { hover = hit; document.body.style.cursor = hit ? 'pointer' : ''; }
+    }
+    renderer.render(scene, camera);
+  });
+}
+
+// ---------- Loader, then the intro ----------
+const letters = $$('.bgname span');
+gsap.set(letters, { color: '#2a221d' });
+const fill = gsap.to(letters, { color: '#f1e8da', duration: 0.55, stagger: 0.11, ease: 'power1.out', paused: true });
+const threeReady = initThree().catch(err => {
+  console.warn('3D unavailable, showing an image instead', err);
+  $('#stage').remove();
+  $('.fallback').style.display = 'block';
+});
+(async () => {
+  if (reduced) fill.progress(1); else fill.play();
+  const timeout = new Promise(r => setTimeout(r, 6000));
+  await Promise.race([Promise.all([threeReady, document.fonts.ready, reduced ? null : fill.then()]), timeout]);
+  fill.progress(1);
+  gsap.to('.loader', { opacity: 0, duration: reduced ? 0.01 : 1, ease: 'power2.out', onComplete: () => {
+    $('.loader').remove();
+    document.body.classList.remove('loading');
+    lenis?.start();
+    ScrollTrigger.refresh();
+  } });
+  gsap.to(pose, { drop: 0, duration: reduced ? 0 : 1.8, ease: 'expo.out', delay: 0.1 });
+  gsap.to(pose, { lid: 1, duration: reduced ? 0 : 1.6, ease: 'power3.inOut', delay: 0.55 });
+  // Animate the children: the scroll timeline owns the .hud/.tag wrappers, so the two never fight
+  gsap.fromTo('.hud > *, .tag > *', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: reduced ? 0 : 1, stagger: 0.08, delay: 0.9 });
+})();
+</script>
+</body>
+</html>
