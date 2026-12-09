@@ -17,6 +17,8 @@ import datetime
 import html
 import json
 import re
+import subprocess
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -335,21 +337,82 @@ experience = page(
 )
 
 # ---------------------------------------------------------------- write
-for rel, content in [("projects/index.html", projects),
-                     ("experience/index.html", experience),
-                     ("certifications/index.html", certifications)]:
+# A page whose only change would be today's dateModified is left alone, so its
+# date (and the sitemap's lastmod for it) only moves when the page really changes.
+_STAMP = re.compile(r'"dateModified": "\d{4}-\d{2}-\d{2}"')
+
+
+def same_page(a: str, b: str) -> bool:
+    norm = lambda s: _STAMP.sub("", s.replace("\r\n", "\n"))
+    return norm(a) == norm(b)
+
+
+pages = {"projects/index.html": projects,
+         "experience/index.html": experience,
+         "certifications/index.html": certifications}
+for rel, content in pages.items():
     out = ROOT / rel
+    if out.is_file() and same_page(out.read_text(encoding="utf-8"), content):
+        print("unchanged", rel)
+        continue
     out.parent.mkdir(exist_ok=True)
     out.write_text(content, encoding="utf-8", newline="\n")
     print("wrote", rel)
 
-urls = [("/", "1.0"), ("/projects/", "0.9"), ("/experience/", "0.9"), ("/certifications/", "0.8"),
-        ("/llms.txt", "0.5"), ("/Kent_Jocel_Lusdoc_Resume.pdf", "0.6")]
+
+# ---------------------------------------------------------------- sitemap
+def last_changed(rel: str) -> str:
+    """Date of the last commit that touched a file; today if it has uncommitted changes."""
+    try:
+        run = lambda *a: subprocess.run(["git", *a, "--", rel], cwd=ROOT, capture_output=True,
+                                        text=True, check=True).stdout.strip()
+        if run("status", "--porcelain"):
+            return TODAY
+        return run("log", "-1", "--format=%cs") or TODAY
+    except (OSError, subprocess.CalledProcessError):
+        return datetime.date.fromtimestamp((ROOT / rel).stat().st_mtime).isoformat()
+
+
+_IMG_EXT = r"\.(?:webp|png|jpe?g|gif|avif)"
+_SKIP_IMG = re.compile(r"(^|/)(favicon|og-image|icons8-|laptop-screen)", re.I)  # icons and share art, not content
+
+
+def page_images(markup: str) -> list:
+    """Site-hosted content images a page shows, as absolute, URL-encoded image-sitemap entries."""
+    found = [m.group(1) for m in re.finditer(r'src="([^"]+)"', markup)]
+    found += [m.group(1) for m in re.finditer(re.escape(SITE) + r"/([^\"'\s<>]+?" + _IMG_EXT + ")", markup)]
+    # Images named in page scripts, e.g. the homepage's PROJECTS list: { img: 'wcg-dubai' } -> wcg-dubai.webp
+    for m in re.finditer(r"\bimg:\s*'([^']+)'", markup):
+        name = m.group(1)
+        found.append(name if re.search(_IMG_EXT + "$", name, re.I) else name + ".webp")
+    out = []
+    for f in found:
+        if f.startswith(("data:", "http:", "https:", "//")) or not re.search(_IMG_EXT + "$", f, re.I):
+            continue
+        path = urllib.parse.unquote(f.lstrip("/"))
+        if _SKIP_IMG.search(path) or not (ROOT / path).is_file():
+            continue
+        url = f"{SITE}/{urllib.parse.quote(path)}"
+        if url not in out:
+            out.append(url)
+    return out
+
+
+# (url, priority, file whose last change dates the entry, markup to take images from)
+urls = [("/", "1.0", "index.html", (ROOT / "index.html").read_text(encoding="utf-8")),
+        ("/projects/", "0.9", "projects/index.html", projects),
+        ("/experience/", "0.9", "experience/index.html", experience),
+        ("/certifications/", "0.8", "certifications/index.html", certifications),
+        ("/llms.txt", "0.5", "llms.txt", ""),
+        ("/Kent_Jocel_Lusdoc_Resume.pdf", "0.6", "Kent_Jocel_Lusdoc_Resume.pdf", "")]
 sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-for u, prio in urls:
-    sitemap += ["  <url>", f"    <loc>{SITE}{u}</loc>", f"    <lastmod>{TODAY}</lastmod>",
-                "    <changefreq>monthly</changefreq>", f"    <priority>{prio}</priority>", "  </url>"]
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+           '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+for u, prio, rel, markup in urls:
+    sitemap += ["  <url>", f"    <loc>{SITE}{u}</loc>", f"    <lastmod>{last_changed(rel)}</lastmod>",
+                "    <changefreq>monthly</changefreq>", f"    <priority>{prio}</priority>"]
+    sitemap += [f"    <image:image><image:loc>{html.escape(i)}</image:loc></image:image>" for i in page_images(markup)]
+    sitemap.append("  </url>")
 sitemap.append("</urlset>")
 (ROOT / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8", newline="\n")
 print("wrote sitemap.xml")
