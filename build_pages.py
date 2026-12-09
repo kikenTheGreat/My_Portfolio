@@ -25,7 +25,8 @@ NAME = "Kent Jocel Lusdoc"
 PERSON_ID = f"{SITE}/#person"
 TODAY = datetime.date.today().isoformat()
 
-SRC = (ROOT / "index.html").read_text(encoding="utf-8")
+# The homepage is now the redesign; the subpages are still built from the old homepage markup
+SRC = (ROOT / "_source" / "index.html").read_text(encoding="utf-8")
 
 
 # ---------------------------------------------------------------- helpers

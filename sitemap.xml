@@ -3,12 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://kentjocellusdoc.vercel.app/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://kentjocellusdoc.vercel.app/Lusdoc_EnhanceImage.webp</image:loc></image:image>
     <image:image><image:loc>https://kentjocellusdoc.vercel.app/kent-worldcity.webp</image:loc></image:image>
     <image:image><image:loc>https://kentjocellusdoc.vercel.app/wcg-dubai.webp</image:loc></image:image>
+    <image:image><image:loc>https://kentjocellusdoc.vercel.app/hbt.webp</image:loc></image:image>
     <image:image><image:loc>https://kentjocellusdoc.vercel.app/manguiob-thumbnail.webp</image:loc></image:image>
     <image:image><image:loc>https://kentjocellusdoc.vercel.app/dilleen.webp</image:loc></image:image>
     <image:image><image:loc>https://kentjocellusdoc.vercel.app/derm_logo.png</image:loc></image:image>
@@ -30,6 +31,7 @@
     <image:image><image:loc>https://kentjocellusdoc.vercel.app/CodeFest_Certificate.webp</image:loc></image:image>
     <image:image><image:loc>https://kentjocellusdoc.vercel.app/CodingBee_Certificate.jpg</image:loc></image:image>
     <image:image><image:loc>https://kentjocellusdoc.vercel.app/Lusdoc_Hackaton%20%281%29.png</image:loc></image:image>
+    <image:image><image:loc>https://kentjocellusdoc.vercel.app/Lusdoc_Hackaton.webp</image:loc></image:image>
     <image:image><image:loc>https://kentjocellusdoc.vercel.app/derm_pic/signin.jpg</image:loc></image:image>
     <image:image><image:loc>https://kentjocellusdoc.vercel.app/derm_pic/signup.jpg</image:loc></image:image>
     <image:image><image:loc>https://kentjocellusdoc.vercel.app/derm_pic/forgotpass.jpg</image:loc></image:image>
