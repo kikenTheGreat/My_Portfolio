@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- SEO: Core document metadata and canonical brand URL. Update the domain if your deployment URL changes. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
@@ -518,7 +517,11 @@
 <title>Kent Jocel Lusdoc | Web Developer &amp; Software Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
+<!-- PERF: fonts load without blocking first paint -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -547,7 +550,7 @@
   body{background:radial-gradient(70% 55% at 50% 105%,#2b1e16 0%,rgba(11,9,8,0) 70%) fixed,var(--dark);color:var(--cream);font-family:'Instrument Sans',system-ui,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
   body.loading{overflow:hidden}
   a{color:inherit;text-decoration:none}
-  img{display:block;max-width:100%}
+  img{display:block;max-width:100%;height:auto}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   h1,h2,h3,.disp{font-family:var(--disp);font-weight:400;letter-spacing:-.035em;line-height:1.02}
   .small{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
@@ -623,7 +626,7 @@
 
   /* Shared section shells: opaque, they slide over the fixed laptop */
   .sec{position:relative;z-index:4}
-  .light{background:var(--cream);color:var(--ink)}
+  .light{--mute:#665548;background:var(--cream);color:var(--ink)}
 
   /* Journey: the line grows with the scroll */
   .journey{padding:clamp(6rem,13vw,10rem) var(--pad)}
@@ -854,7 +857,7 @@
   <section class="hero" aria-label="Introduction">
     <span class="anchor" id="about" style="top:85vh"></span>
     <div class="pin">
-      <img class="fallback" src="laptop-screen.webp" alt="">
+      <img class="fallback" src="img/laptop-screen.webp" alt="" width="900" height="524" loading="lazy" decoding="async">
       <div class="hud" aria-hidden="true">
         <div class="log"></div>
         <div class="readout"><span>FPS <b class="fps">60</b></span><span>W <b class="vw">0</b></span><span>DPR <b class="dpr">1</b></span></div>
@@ -879,7 +882,7 @@
       </div>
       <figure class="polaroid">
         <div class="bar"><i class="led pulse"></i>kent:latest</div>
-        <img src="kent-worldcity.webp" alt="Kent holding a laptop in front of the World City sign">
+        <img src="img/kent-worldcity-sm.webp" alt="Kent holding a laptop in front of the World City sign" width="400" height="533" loading="lazy" decoding="async">
         <figcaption><span>status <b>running</b></span><span>region ph-laguna</span><span>since 2022</span></figcaption>
       </figure>
       <div class="reel-copy">
@@ -898,7 +901,7 @@
           <div class="wk-meta"><span><i class="led idle"></i><b class="n-all">19</b>&nbsp;projects</span><span><i class="led pulse"></i><b class="n-live">13</b>&nbsp;live</span><span><i class="led warn"></i><b class="n-build">2</b>&nbsp;building</span><span>env: production</span></div>
           <a class="btn" href="#wk-latest"><span data-roll>See the latest</span></a>
         </div>
-        <figure class="wk-frame"><div class="bar"><i></i><i></i><i></i><span>~/kent/deployments</span></div><img src="kent-worldcity.webp" alt="Kent holding a laptop in front of the World City sign"></figure>
+        <figure class="wk-frame"><div class="bar"><i></i><i></i><i></i><span>~/kent/deployments</span></div><img src="img/kent-worldcity-sm.webp" alt="Kent holding a laptop in front of the World City sign" width="400" height="533" loading="lazy" decoding="async"></figure>
       </div>
     </div>
     <div class="wk-body light">
@@ -968,11 +971,11 @@ $ _</pre>
     <h2 id="rec-title">Checks Passed</h2>
     <p>Competitions and courses that tested the build. Click the deck for the next one.</p>
     <div class="deck">
-      <article class="card"><div class="pic"><img src="CodeFest_Certificate.webp" alt="CodeFest 3rd runner-up certificate" loading="lazy"></div>
+      <article class="card"><div class="pic"><img src="img/CodeFest_Certificate.webp" width="900" height="635" decoding="async" alt="CodeFest 3rd runner-up certificate" loading="lazy"></div>
         <div class="body"><span class="small">&#10003; check: competition</span><h3>3rd Runner-up, CodeFest</h3><p>Built a working mobile app in a 5-hour team competition. Android Studio, Java and SQLite.</p><cite>CodeFest, mobile application competition</cite></div></article>
-      <article class="card"><div class="pic"><img src="CodingBee_Certificate.jpg" alt="CodingBee 2nd runner-up certificate" loading="lazy"></div>
+      <article class="card"><div class="pic"><img src="img/CodingBee_Certificate.webp" width="900" height="675" decoding="async" alt="CodingBee 2nd runner-up certificate" loading="lazy"></div>
         <div class="body"><span class="small">&#10003; check: competition</span><h3>2nd Runner-up, CodingBee</h3><p>Solved OOP problems against local schools under time pressure, in Java and C#.</p><cite>CodingBee programming competition</cite></div></article>
-      <article class="card"><div class="pic"><img src="Lusdoc_Hackaton.webp" alt="IGNITE HACKathon 2025 certificate" loading="lazy"></div>
+      <article class="card"><div class="pic"><img src="img/Lusdoc_Hackaton.webp" width="900" height="600" decoding="async" alt="IGNITE HACKathon 2025 certificate" loading="lazy"></div>
         <div class="body"><span class="small">&#10003; check: hackathon</span><h3>Certificate of Appreciation</h3><p>For presence and support during IGNITE HACKathon 2025.</p><cite>City Youth Development Office, Santa Rosa, Laguna</cite></div></article>
       <article class="card"><div class="pic lpi">LPI</div>
         <div class="body"><span class="small">&#10003; check: course</span><h3>System Administration</h3><p>Completed coursework in Linux system administration.</p><cite>Linux Professional Institute, June 2023</cite></div></article>
@@ -1017,15 +1020,16 @@ $ _</pre>
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script type="module">
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const src = name => /\.\w+$/.test(name) ? `${name}` : `${name}.webp`;
+const thumb = (name, size = 'md') => `img/${name.replace(/\.\w+$/, '')}-${size}.webp`;
+const srcset = name => `${thumb(name, 'sm')} 560w, ${thumb(name)} 1000w`;
 const slug = p => p.img.replace(/\.\w+$/, '').toLowerCase();
 
 const PROJECTS = [
@@ -1278,7 +1282,7 @@ $('.deck-next').addEventListener('click', nextCard);
     ? `<a class="${cls}" href="${p.url}" target="_blank" rel="noopener">${inner}</a>`
     : `<div class="${cls}">${inner}</div>`;
   $('.wk-feat').innerHTML = `
-    <div class="ph"><div><img src="${src(feat.img)}" alt="${feat.name} website" loading="lazy"></div></div>
+    <div class="ph"><div><img src="${thumb(feat.img)}" srcset="${srcset(feat.img)}" sizes="(max-width:899px) 92vw, 46vw" width="1000" height="667" alt="${feat.name} website" loading="lazy" decoding="async"></div></div>
     <div class="wk-feat-copy">
       ${dep(feat, 0)}
       <div class="wk-tags"><span>Latest</span><span>/ ${feat.kind}</span><span>${feat.stack}</span></div>
@@ -1287,7 +1291,7 @@ $('.deck-next').addEventListener('click', nextCard);
       <div class="wk-act"><a class="btn" href="${feat.url}" target="_blank" rel="noopener"><span data-roll>Open production</span></a><span class="mono">200 OK</span></div>
     </div>`;
   $('.wk-grid').innerHTML = rest.map((p, i) => link(p, `
-    <div class="ph"><img${p.fit ? ' class="fit"' : ''} src="${src(p.img)}" alt="${p.name}" loading="lazy"></div>
+    <div class="ph"><img${p.fit ? ' class="fit"' : ''} src="${thumb(p.img)}" srcset="${srcset(p.img)}" sizes="(max-width:760px) 92vw, (max-width:899px) 46vw, 30vw" width="560" height="392" alt="${p.name}" loading="lazy" decoding="async"></div>
     ${dep(p, i + 1)}
     <div class="wk-tags"><span>/ ${p.kind}</span><span>${p.stack}</span></div>
     <h3>${p.name}</h3><p>${p.text}</p>
@@ -1340,7 +1344,7 @@ function ship() {
   gsap.fromTo(flash, { opacity: 0.85 }, { opacity: 0, duration: 0.7, ease: 'power2.out' });
   const el = document.createElement('figure');
   el.className = 'pop';
-  el.innerHTML = `<div class="bar"><i class="led"></i>&#10003; Deployed</div><img src="${src(p.img)}" alt=""><figcaption>${p.name}</figcaption>`;
+  el.innerHTML = `<div class="bar"><i class="led"></i>&#10003; Deployed</div><img src="${thumb(p.img, 'sm')}" alt=""><figcaption>${p.name}</figcaption>`;
   document.body.append(el);
   log(['cmd', `$ deploy ${slug(p)}`], ['ok', `✓ ${p.name}`]);
   const r = (Math.random() - 0.5) * 18;
@@ -1352,13 +1356,28 @@ function ship() {
 
 // ---------- 3D: a laptop built from primitives, plus a ring of deployed sites ----------
 const hero = $('.hero');
+// PERF: without a real GPU (software WebGL such as SwiftShader or llvmpipe) the scene costs
+// seconds of main-thread time per frame, so those devices and Data Saver users get the still image.
+function gpuOk() {
+  if (navigator.connection?.saveData) return false;
+  try {
+    const gl = document.createElement('canvas').getContext('webgl');
+    if (!gl) return false;
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+  } catch { return false; }
+}
 async function initThree() {
+  if (!gpuOk()) throw new Error('no hardware-accelerated WebGL');
   const THREE = await import('three');
   const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
   const { RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js');
   const canvas = $('#stage');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  // PERF: high-DPI screens don't need MSAA, and phones render at most 1.5x
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: devicePixelRatio < 2, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth <= 760 ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
   const scene = new THREE.Scene();
@@ -1434,7 +1453,7 @@ async function initThree() {
 
   // Deploy ring: one curved browser window per mesh, on a helix around the laptop
   const images = {};
-  const loadImg = name => images[name] ??= new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src(name); });
+  const loadImg = name => images[name] ??= new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = thumb(name, 'sm'); });
   const FR = 16, R = 3.1, H = 1.16, TURNS = 1.2, RISE = 2.3, SEG = 14;
   const total = TURNS * Math.PI * 2;
   const reelG = new THREE.Group();
