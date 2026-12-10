@@ -403,8 +403,7 @@ urls = [("/", "1.0", "index.html", (ROOT / "index.html").read_text(encoding="utf
         ("/projects/", "0.9", "projects/index.html", projects),
         ("/experience/", "0.9", "experience/index.html", experience),
         ("/certifications/", "0.8", "certifications/index.html", certifications),
-        ("/llms.txt", "0.5", "llms.txt", ""),
-        ("/Kent_Jocel_Lusdoc_Resume.pdf", "0.6", "Kent_Jocel_Lusdoc_Resume.pdf", "")]
+        ("/llms.txt", "0.5", "llms.txt", "")]
 sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
            '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']

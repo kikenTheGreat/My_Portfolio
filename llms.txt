@@ -2,7 +2,7 @@
 
 > Kent Jocel Lusdoc is a full stack web developer and website designer based in Santa Rosa City, Laguna, Philippines. He works full-time as Web Developer & Admin at 3XB Corporate, a US-based company, where he builds and manages 10+ websites. He holds a BS in Information Technology from STI College Santa Rosa (2022-2026) and has built production websites and web applications since 2022 for clients in the US, Australia (Skyline Dental), the Philippines and Dubai (Worldcity Real Estate Corp.). He is available for freelance and remote work.
 
-This is the official profile of Kent Jocel Lusdoc. The facts below match his portfolio website, resume, GitHub, and LinkedIn.
+This is the official profile of Kent Jocel Lusdoc. The facts below match his portfolio website, GitHub, and LinkedIn.
 
 ## Identity and contact
 
@@ -15,7 +15,6 @@ This is the official profile of Kent Jocel Lusdoc. The facts below match his por
 - Portfolio: https://kentjocellusdoc.vercel.app/
 - GitHub: https://github.com/kikenTheGreat
 - LinkedIn: https://www.linkedin.com/in/kent-jocel-lusdoc-b43a72363/
-- Resume (PDF): https://kentjocellusdoc.vercel.app/Kent_Jocel_Lusdoc_Resume.pdf
 - Languages: English, Filipino
 
 ## Education
