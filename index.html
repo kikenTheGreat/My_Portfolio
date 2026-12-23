@@ -547,7 +547,11 @@
   html{background:var(--dark)}
   html.lenis,html.lenis body{height:auto}
   .lenis.lenis-smooth{scroll-behavior:auto!important}
-  body{background:radial-gradient(70% 55% at 50% 105%,#2b1e16 0%,rgba(11,9,8,0) 70%) fixed,var(--dark);color:var(--cream);font-family:'Instrument Sans',system-ui,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  body{color:var(--cream);font-family:'Instrument Sans',system-ui,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  /* PERF: the warm glow is its own fixed layer. As a background-attachment:fixed gradient on body it
+     could make phones repaint on every scroll frame. Only the hero shows it, so it hides after that. */
+  body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 55% at 50% 105%,#2b1e16 0%,rgba(11,9,8,0) 70%)}
+  .past-hero body::before{visibility:hidden}
   body.loading{overflow:hidden}
   a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%;height:auto}
@@ -637,8 +641,9 @@
   /* The pipe: an empty track, then a filled line with data flowing down it */
   .tl::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1px;background:repeating-linear-gradient(to bottom,var(--line-d) 0 6px,transparent 6px 12px)}
   .tl-line{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--ink);transform-origin:top;transform:scaleY(0);overflow:hidden}
-  .tl-line::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 14px,var(--ok) 14px 20px);animation:flow .9s linear infinite}
-  @keyframes flow{to{background-position:0 20px}}
+  /* PERF: the flow slides with transform (compositor thread). Animating background-position repainted it every frame, on every page */
+  .tl-line::after{content:'';position:absolute;left:0;right:0;top:-20px;bottom:0;background:repeating-linear-gradient(to bottom,transparent 0 14px,var(--ok) 14px 20px);animation:flow .9s linear infinite}
+  @keyframes flow{to{transform:translateY(20px)}}
   .tl-dot{position:absolute;left:50%;top:0;width:13px;height:13px;margin:-6px 0 0 -5px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 5px rgba(143,174,124,.25),0 0 14px rgba(143,174,124,.8)}
   .tl li>.stage{display:inline-flex;align-items:center;gap:.5rem;margin-bottom:.8rem;padding:.3rem .6rem;border:1px solid var(--line-d);border-radius:3px;font:.68rem/1 var(--mono);color:var(--mute);background:rgba(42,31,25,.03)}
   .tl li>.stage b{font-weight:500;color:var(--ink)}
@@ -662,7 +667,9 @@
   .rec{padding:clamp(6rem,12vw,9rem) 1rem clamp(6rem,12vw,9rem);text-align:center;overflow:hidden}
   .rec>p{color:var(--mute);max-width:28rem;margin:1rem auto 0}
   .deck{position:relative;width:min(780px,92vw);height:clamp(380px,48vh,440px);margin:clamp(4rem,8vw,6rem) auto 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .card{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1rem,3vw,2.2rem);padding:clamp(1.1rem,2.6vw,2rem);background:var(--brown);color:var(--cream);border-radius:6px;text-align:left;box-shadow:0 26px 50px -26px rgba(42,31,25,.7);will-change:transform}
+  .card{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1rem,3vw,2.2rem);padding:clamp(1.1rem,2.6vw,2rem);background:var(--brown);color:var(--cream);border-radius:6px;text-align:left;box-shadow:0 26px 50px -26px rgba(42,31,25,.7)}
+  /* PERF: cards get GPU layers only while the deck moves. Four permanent full-card layers cost phones a lot of GPU memory */
+  .deck.moving .card{will-change:transform}
   .card .pic{background:#efe6d8;border-radius:3px;display:grid;place-items:center;overflow:hidden}
   .card .pic img{width:100%;height:100%;object-fit:contain}
   .card .pic.lpi{font-family:var(--disp);font-size:3.4rem;color:var(--brown);letter-spacing:-.04em}
@@ -705,6 +712,25 @@
   .deco-badge::before{content:'';position:absolute;inset:9px;border-radius:50%;border:1px dashed rgba(138,90,60,.45)}
   .badge-a{right:2%;top:22%;transform:rotate(-14deg)}
   .badge-b{left:6%;bottom:0;width:70px;height:70px;font-size:.62rem;transform:rotate(10deg)}
+  /* PERF: all motion in this section is CSS, so it runs on the compositor thread with no per-frame JS.
+     JS swaps .pre for .in to rise the decor in, then sets .live only while it is on screen. */
+  .st-decor.pre>*{opacity:0;translate:0 80px}
+  .st-decor.in>*{transition:opacity 1.2s,translate 1.2s;transition-timing-function:cubic-bezier(.34,1.45,.64,1)}
+  .st-decor.in>:nth-child(2){transition-delay:.12s}
+  .st-decor.in>:nth-child(3){transition-delay:.24s}
+  .st-decor.in>:nth-child(4){transition-delay:.36s}
+  .st-decor.in>:nth-child(5){transition-delay:.48s}
+  .st-decor.live .deco-front{animation:float-front 3.2s cubic-bezier(.37,0,.63,1) infinite alternate}
+  .st-decor.live .deco-back{animation:float-back 3.8s cubic-bezier(.37,0,.63,1) infinite alternate}
+  .st-decor.live .badge-a{animation:spin-a 26s linear infinite}
+  .st-decor.live .badge-b{animation:spin-b 26s linear infinite}
+  @keyframes float-front{from{transform:translateY(0) rotate(3deg)}to{transform:translateY(-4%) rotate(3deg)}}
+  @keyframes float-back{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(3%) rotate(-7deg)}}
+  @keyframes spin-a{from{transform:rotate(-14deg)}to{transform:rotate(346deg)}}
+  @keyframes spin-b{from{transform:rotate(10deg)}to{transform:rotate(370deg)}}
+  /* Logo tiles rise in the same way, staggered by --i */
+  .st-group.pre>h3,.st-group.pre .tool{opacity:0;transform:translateY(26px)}
+  .st-group.in>h3,.st-group.in .tool{transition:opacity .8s,transform .8s;transition-timing-function:cubic-bezier(.33,1,.68,1);transition-delay:calc(var(--i,0)*40ms)}
   @media (max-width:1000px){.st-layout{grid-template-columns:1fr}.st-decor{height:400px;max-width:520px;width:100%;margin:0 auto}}
   @media (max-width:520px){.tool{width:64px}.tool-tile{width:58px;height:58px}.tool-tile img,.tool-tile svg{width:28px;height:28px}.deco{font-size:11.5px}}
 
@@ -1025,6 +1051,8 @@ $ _</pre>
 <script defer src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script type="module">
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Mouse or trackpad. Phones and tablets skip the effects that cost the most per scroll frame
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -1066,9 +1094,10 @@ $$('[data-roll]').forEach(el => {
   el.innerHTML = `<span data-t="${t}">${t}</span>`;
 });
 
-// Smooth scrolling
+// Smooth scrolling, for mouse and trackpad only.
+// PERF: Lenis never smooths touch, but its non-passive touch listeners made every swipe on a phone wait for the main thread
 let lenis = null;
-if (!reduced && window.Lenis) {
+if (!reduced && finePointer && window.Lenis) {
   lenis = new Lenis({ lerp: 0.085 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
@@ -1120,6 +1149,8 @@ heroTL
 
 const nav = $('.nav'), logo = $('.logo');
 ScrollTrigger.create({ trigger: '.hero', start: 'top+=120 top', end: 'max', toggleClass: { targets: [nav, logo], className: 'show' } });
+// The fixed glow (body::before) only shows through in the hero; drop its layer once the hero is gone
+ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top', onToggle: self => document.documentElement.classList.toggle('past-hero', !self.isActive) });
 
 const setNav = k => $$('.dock a').forEach(a => a.classList.toggle('on', a.dataset.k === k));
 [
@@ -1210,32 +1241,49 @@ if (reduced) {
 
 // ---------- Tech stack & tools ----------
 {
-  const dev = n => `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${n}/${n}-original.svg`;
-  const si = n => `https://cdn.simpleicons.org/${n}`;
+  // Logos are self-hosted in img/stack/ (devicon 2.18.0, MIT; Simple Icons, CC0): no third-party
+  // connections, the /img/ cache header applies, and the service worker keeps them for repeat visits
+  const logo = n => `img/stack/${n}.svg`;
   const store = '<svg viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="1.8" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9M4 9h16M4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0A2.7 2.7 0 0020 9M5 12v8h14v-8M10 20v-4h4v4"/></svg>';
   const GROUPS = [
-    ['Front End', [['HTML', dev('html5')], ['CSS', dev('css3')], ['TypeScript', dev('typescript')], ['React', dev('react')], ['Vue.js', dev('vuejs')], ['Tailwind', dev('tailwindcss')], ['Bootstrap', dev('bootstrap')]]],
-    ['Back End & Database', [['PHP', dev('php')], ['Laravel', dev('laravel')], ['Node.js', dev('nodejs')], ['C#', dev('csharp')], ['.NET', dev('dotnetcore')], ['MySQL', dev('mysql')], ['SQL Server', dev('microsoftsqlserver')], ['Supabase', dev('supabase')]]],
-    ['CMS, E-commerce & SEO', [['WordPress', si('wordpress')], ['Shopify', si('shopify')], ['Yoast SEO', si('yoast')], ['Search Console', si('googlesearchconsole')], ['Analytics', si('googleanalytics')], ['Business Profile', store]]],
-    ['Developer Tools', [['VS Code', dev('vscode')], ['Git', dev('git')], ['GitHub', si('github/white')], ['Docker', dev('docker')], ['Vercel', si('vercel/white')], ['Cloudflare', dev('cloudflare')], ['Jira', dev('jira')]]]
+    ['Front End', [['HTML', logo('html5')], ['CSS', logo('css3')], ['TypeScript', logo('typescript')], ['React', logo('react')], ['Vue.js', logo('vuejs')], ['Tailwind', logo('tailwindcss')], ['Bootstrap', logo('bootstrap')]]],
+    ['Back End & Database', [['PHP', logo('php')], ['Laravel', logo('laravel')], ['Node.js', logo('nodejs')], ['C#', logo('csharp')], ['.NET', logo('dotnetcore')], ['MySQL', logo('mysql')], ['SQL Server', logo('microsoftsqlserver')], ['Supabase', logo('supabase')]]],
+    ['CMS, E-commerce & SEO', [['WordPress', logo('wordpress')], ['Shopify', logo('shopify')], ['Yoast SEO', logo('yoast')], ['Search Console', logo('googlesearchconsole')], ['Analytics', logo('googleanalytics')], ['Business Profile', store]]],
+    ['Developer Tools', [['VS Code', logo('vscode')], ['Git', logo('git')], ['GitHub', logo('github')], ['Docker', logo('docker')], ['Vercel', logo('vercel')], ['Cloudflare', logo('cloudflare')], ['Jira', logo('jira')]]]
   ];
   const esc = t => t.replace(/&/g, '&amp;');
+  // PERF: the motion here is CSS (see .st-group / .st-decor styles), so it runs on the compositor
+  // thread and JS only swaps classes. The old GSAP float and spin wrote styles every frame, forever.
+  const pre = reduced ? '' : ' pre';
   $('.st-groups').innerHTML = GROUPS.map(([title, tools]) => `
-    <div class="st-group"><h3>${esc(title)}</h3><ul class="st-grid">${tools.map(([name, icon]) => `
-      <li class="tool"><span class="tool-tile">${icon.startsWith('<') ? icon : `<img src="${icon}" alt="" width="34" height="34" loading="lazy" decoding="async">`}</span><span class="tool-name">${esc(name)}</span></li>`).join('')}
+    <div class="st-group${pre}"><h3>${esc(title)}</h3><ul class="st-grid">${tools.map(([name, icon], i) => `
+      <li class="tool" style="--i:${i + 1}"><span class="tool-tile">${icon.startsWith('<') ? icon : `<img src="${icon}" alt="" width="34" height="34" loading="lazy" decoding="async">`}</span><span class="tool-name">${esc(name)}</span></li>`).join('')}
     </ul></div>`).join('');
 
   if (!reduced) {
-    $$('.st-group').forEach(g => gsap.from(g.querySelectorAll('h3, .tool'), { opacity: 0, y: 26, stagger: 0.04, duration: 0.8, ease: 'power3.out',
-      scrollTrigger: { trigger: g, start: 'top 85%' } }));
-    gsap.from('.st-decor > *', { opacity: 0, y: 80, stagger: 0.12, duration: 1.2, ease: 'back.out(1.4)',
-      scrollTrigger: { trigger: '.st-decor', start: 'top 80%' } });
-    // Gentle float on the cards, slow spin on the badges, and a tilt that follows the scroll
-    gsap.to('.deco-front', { yPercent: -4, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-    gsap.to('.deco-back', { yPercent: 3, duration: 3.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-    gsap.to('.deco-badge', { rotation: '+=360', duration: 26, ease: 'none', repeat: -1 });
-    gsap.fromTo('.st-decor', { rotateX: 8, rotateY: -10 }, { rotateX: -4, rotateY: 6, ease: 'none',
-      scrollTrigger: { trigger: '.stack', start: 'top bottom', end: 'bottom top', scrub: true } });
+    // Runs fn once, the first time the element's top passes `start` (also when a jump skips past it)
+    const reached = (el, start, fn) => ScrollTrigger.create({ trigger: el, start, end: 'max',
+      onToggle: self => { if (self.isActive) { self.kill(); fn(); } } });
+    $$('.st-group').forEach(g => reached(g, 'top 85%', () => g.classList.replace('pre', 'in')));
+
+    // Code cards and badges: rise in, then float and spin only while on screen
+    const decor = $('.st-decor');
+    let risen = false, onScreen = false;
+    decor.classList.add('pre');
+    reached(decor, 'top 80%', () => {
+      decor.classList.replace('pre', 'in');
+      setTimeout(() => { risen = true; decor.classList.toggle('live', onScreen); }, 1700);
+    });
+    ScrollTrigger.create({ trigger: decor, start: 'top bottom', end: 'bottom top',
+      onToggle: self => { onScreen = self.isActive; if (risen) decor.classList.toggle('live', onScreen); } });
+
+    // A slight tilt that follows the scroll. It updates on every scroll frame, so mouse devices only;
+    // will-change keeps the cards from being re-rasterised as the angle changes
+    if (finePointer) {
+      decor.style.willChange = 'transform';
+      gsap.fromTo(decor, { rotateX: 8, rotateY: -10 }, { rotateX: -4, rotateY: 6, ease: 'none',
+        scrollTrigger: { trigger: '.stack', start: 'top bottom', end: 'bottom top', scrub: true } });
+    }
   }
 }
 
@@ -1243,13 +1291,18 @@ if (reduced) {
 const deck = $('.deck'), order = $$('.card', deck), deckCount = $('.deck-count');
 const deckTotal = order.length;
 let shown = 0, flying = false;
-const place = (dur = 0.8) => order.forEach((c, k) => gsap.to(c, {
-  y: -k * 16, rotation: k === 0 ? 0 : (k % 2 ? -2.2 : 2.2) * Math.min(k, 2), scale: 1 - k * 0.035, zIndex: order.length - k,
-  duration: dur, ease: 'power3.out' }));
+// z-index is set at once (not tweened), so the card going to the back slides in behind the deck
+const place = (dur = 0.8) => order.forEach((c, k) => {
+  c.style.zIndex = order.length - k;
+  gsap.to(c, { y: -k * 16, rotation: k === 0 ? 0 : (k % 2 ? -2.2 : 2.2) * Math.min(k, 2), scale: 1 - k * 0.035,
+    duration: dur, ease: 'power3.out' });
+});
 place(0);
 function nextCard() {
   if (flying) return;
   flying = true;
+  // PERF: .moving gives the cards GPU layers (will-change) only while they animate
+  deck.classList.add('moving');
   const top = order.shift();
   shown = (shown + 1) % deckTotal;
   deckCount.textContent = `${String(shown + 1).padStart(2, '0')} / 0${deckTotal}`;
@@ -1257,7 +1310,7 @@ function nextCard() {
     onComplete: () => {
       order.push(top);
       place(reduced ? 0 : 0.8);
-      gsap.to(top, { x: 0, duration: reduced ? 0 : 0.8, ease: 'power3.out', onComplete: () => { flying = false; } });
+      gsap.to(top, { x: 0, duration: reduced ? 0 : 0.8, ease: 'power3.out', onComplete: () => { flying = false; deck.classList.remove('moving'); } });
     } });
 }
 deck.addEventListener('click', nextCard);
