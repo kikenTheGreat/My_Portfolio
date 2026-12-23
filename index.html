@@ -521,13 +521,17 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 } }
 </script>
+<!-- PERF: the minified three build (about 65 KB less to download), and all three 3D modules fetched side by side
+     with the page instead of one after another -->
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js">
 <style>
   :root{
     --dark:#0b0908;--cream:#f1e8da;--paper:#f8f3ea;--ink:#2a1f19;--brown:#3a2920;
@@ -577,7 +581,8 @@
   .bgname{position:fixed;left:0;right:0;top:13vh;z-index:0;text-align:center;font-family:var(--disp);font-weight:500;font-size:12.6vw;line-height:.8;letter-spacing:-.05em;color:var(--cream);white-space:nowrap;pointer-events:none;user-select:none}
   .bgname span{display:inline-block}
   body.loading .bgname{z-index:95}
-  #stage{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+  /* PERF: the large-viewport height, so a phone's toolbar sliding in and out never resizes the WebGL canvas */
+  #stage{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none}
   .fallback{display:none;position:absolute;left:50%;top:52%;width:min(560px,70vw);transform:translate(-50%,-50%);border-radius:10px}
 
   /* Navigation */
@@ -1121,7 +1126,7 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
 // Shared state read by the 3D scene. x/y are fractions of the half viewport.
 // On portrait screens the laptop starts higher so it clears the intro text at the bottom
 const pose = { x: 0, y: innerWidth / innerHeight < 1 ? 0.16 : -0.2,s: 1.12, ry: -0.42, drop: 1, lid: 0, strip: 0, spin: 0, out: 0 };
-const state = { footW: 0 };
+const state = { footW: 0, heroOn: true };
 const narrow = () => innerWidth / innerHeight < 1;
 
 // ---------- Hero scroll scene ----------
@@ -1130,7 +1135,7 @@ const heroTL = gsap.timeline({
   scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: reduced ? true : 1, invalidateOnRefresh: true }
 });
 heroTL
-  .to('.bgname', { yPercent: -45, opacity: 0, duration: 1 }, 0)
+  .to('.bgname', { yPercent: -45, autoAlpha: 0, duration: 1 }, 0)
   .to('.hud, .tag', { opacity: 0, y: -30, duration: 0.7 }, 0)
   .to(pose, { x: () => innerWidth <= 760 ? 0 : narrow() ? 0.42 : 0.4, y: () => narrow() ? 0.5 : 0.12, s: () => narrow() ? 0.62 : 0.8, ry: -0.8, duration: 1.4, ease: 'power1.inOut' }, 0)
   .fromTo('.about > *', { opacity: 0, y: 50 }, { opacity: 1, y: 0, stagger: 0.12, duration: 0.8 }, 1)
@@ -1149,8 +1154,13 @@ heroTL
 
 const nav = $('.nav'), logo = $('.logo');
 ScrollTrigger.create({ trigger: '.hero', start: 'top+=120 top', end: 'max', toggleClass: { targets: [nav, logo], className: 'show' } });
-// The fixed glow (body::before) only shows through in the hero; drop its layer once the hero is gone
-ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top', onToggle: self => document.documentElement.classList.toggle('past-hero', !self.isActive) });
+// The fixed glow (body::before) and the 3D canvas only show in the hero, so both stop once it is off screen.
+// An observer also reports the starting state, e.g. when the page reloads part way down.
+new IntersectionObserver(entries => {
+  const on = entries[entries.length - 1].isIntersecting;
+  state.heroOn = on;
+  document.documentElement.classList.toggle('past-hero', !on);
+}).observe($('.hero'));
 
 const setNav = k => $$('.dock a').forEach(a => a.classList.toggle('on', a.dataset.k === k));
 [
@@ -1173,7 +1183,8 @@ gsap.ticker.add(() => {
 const setW = () => { vwEl.textContent = innerWidth; };
 setW(); addEventListener('resize', setW);
 let mx = 0, my = 0;
-addEventListener('pointermove', e => {
+// Touch screens skip the tilt: a finger dragging to scroll would tip the laptop around
+if (finePointer) addEventListener('pointermove', e => {
   mx = e.clientX / innerWidth - 0.5;
   my = e.clientY / innerHeight - 0.5;
 }, { passive: true });
@@ -1408,7 +1419,6 @@ function ship() {
 }
 
 // ---------- 3D: a laptop built from primitives, plus a ring of deployed sites ----------
-const hero = $('.hero');
 // PERF: without a real GPU (software WebGL such as SwiftShader or llvmpipe) the scene costs
 // seconds of main-thread time per frame, so those devices and Data Saver users get the still image.
 function gpuOk() {
@@ -1424,18 +1434,26 @@ function gpuOk() {
 }
 async function initThree() {
   if (!gpuOk()) throw new Error('no hardware-accelerated WebGL');
-  const THREE = await import('three');
-  const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
-  const { RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js');
+  // PERF: the three modules download side by side (<head> also preloads them)
+  const [THREE, { RoomEnvironment }, { RoundedBoxGeometry }] = await Promise.all([
+    import('three'),
+    import('three/addons/environments/RoomEnvironment.js'),
+    import('three/addons/geometries/RoundedBoxGeometry.js')
+  ]);
   const canvas = $('#stage');
+  const phone = innerWidth <= 760;
   // PERF: high-DPI screens don't need MSAA, and phones render at most 1.5x
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: devicePixelRatio < 2, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth <= 760 ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, phone ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const room = new RoomEnvironment();
+  scene.environment = pmrem.fromScene(room, 0.04).texture;
+  // Only the baked environment map is needed: free the generator and the room it was rendered from
+  pmrem.dispose();
+  room.dispose();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
   const DIST = 11;
   camera.position.set(0, 1.4, DIST);
@@ -1446,10 +1464,15 @@ async function initThree() {
   rim.position.set(-5, 2, -4);
   scene.add(key, rim, new THREE.AmbientLight(0x3a2618, 0.8));
 
+  // PERF: phones show the laptop screen and the deploy windows small, so their canvases are drawn at half size
+  // (a quarter of the pixels to paint, upload and keep in GPU memory)
+  const TS = phone ? 0.5 : 1;
   const canvasTexture = (w, h, draw) => {
     const c = document.createElement('canvas');
-    c.width = w; c.height = h;
-    draw(c.getContext('2d'));
+    c.width = w * TS; c.height = h * TS;
+    const g = c.getContext('2d');
+    g.scale(TS, TS);
+    draw(g);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     return t;
@@ -1463,10 +1486,12 @@ async function initThree() {
   const rig = new THREE.Group();
   const laptop = new THREE.Group();
   laptop.add(mesh(new RoundedBoxGeometry(3.2, 0.12, 2.15, 4, 0.05), shell));
-  const keyGeo = new THREE.BoxGeometry(0.19, 0.03, 0.18);
-  for (let r = 0; r < 5; r++)
-    for (let c = 0; c < 13; c++)
-      laptop.add(mesh(keyGeo, keyMat, -1.32 + c * 0.22, 0.06, -0.78 + r * 0.22));
+  // PERF: the 65 keys are one instanced draw call instead of 65 meshes
+  const keys = new THREE.InstancedMesh(new THREE.BoxGeometry(0.19, 0.03, 0.18), keyMat, 65);
+  const at = new THREE.Matrix4();
+  for (let r = 0, n = 0; r < 5; r++)
+    for (let c = 0; c < 13; c++) keys.setMatrixAt(n++, at.makeTranslation(-1.32 + c * 0.22, 0.06, -0.78 + r * 0.22));
+  laptop.add(keys);
   laptop.add(mesh(new THREE.BoxGeometry(1.1, 0.01, 0.58), padMat, 0, 0.06, 0.66));
   const hinge = new THREE.Group();
   hinge.position.set(0, 0.06, -1.07);
@@ -1527,11 +1552,15 @@ async function initThree() {
     return g;
   };
   const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
-  const reelMats = [];
+  const reelMats = [], reelLoads = [];
+  // Set when something changes that the next frame has to draw (see the render loop)
+  let dirty = true, lastDraw = -1e4;
+  const redraw = () => { dirty = true; lastDraw = -1e4; };
   for (let i = 0; i < FR; i++) {
     const c = document.createElement('canvas');
-    c.width = 512; c.height = 404;
+    c.width = 512 * TS; c.height = 404 * TS;
     const g = c.getContext('2d');
+    g.scale(TS, TS);
     const paint = img => {
       // A browser window: title bar with traffic lights and the URL, page, then a deploy status bar
       const p = PROJECTS[i % PROJECTS.length];
@@ -1559,40 +1588,89 @@ async function initThree() {
     const tex = new THREE.CanvasTexture(c);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 8;
-    loadImg(PROJECTS[i % PROJECTS.length].img).then(img => { paint(img); tex.needsUpdate = true; });
-    const mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, transparent: true, toneMapped: false });
+    // The screenshot is painted in and uploaded to the GPU as soon as it arrives, not in the middle of a frame
+    reelLoads.push(() => loadImg(PROJECTS[i % PROJECTS.length].img).then(img => { paint(img); tex.needsUpdate = true; renderer.initTexture(tex); dirty = true; }));
+    // PERF: forceSinglePass draws both sides in one go. Otherwise three draws every transparent double-sided
+    // window twice per frame and looks its shader up again each time; a single curved strip looks the same.
+    const mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, transparent: true, forceSinglePass: true, toneMapped: false });
     reelMats.push(mat);
     const m = new THREE.Mesh(helix(i / FR * total, (i + 1) / FR * total), mat);
     reelG.add(m);
   }
+  // PERF: the ring only appears a few screens down, so its screenshots wait for the first scroll
+  // instead of competing with the page load
+  const loadReel = () => reelLoads.forEach(f => f());
+  if (scrollY > 0) loadReel(); else addEventListener('scroll', loadReel, { once: true, passive: true });
 
+  // Sized from the canvas's CSS box (see #stage), and only rebuilt when that box really changes
+  let cw = 0, ch = 0;
   const resize = () => {
-    const w = innerWidth, h = innerHeight;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (w === cw && h === ch) return;
+    cw = w; ch = h;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.zoom = Math.min(1, camera.aspect / 1.3);
     camera.updateProjectionMatrix();
+    redraw();
   };
   addEventListener('resize', resize);
   resize();
 
-  // Hover + click on the laptop
+  // Hover + click on the laptop. Touch screens have no hover, so a tap tests the laptop once, where it landed.
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-  let hover = false, pointerMoved = false, hs = 1;
-  addEventListener('pointermove', e => { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); pointerMoved = true; }, { passive: true });
+  const overLaptop = (x, y) => {
+    const fw = state.footW;
+    if (fw > 0 && fw <= 0.6) return false;
+    ndc.set(x / cw * 2 - 1, -(y / ch) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    return ray.intersectObject(laptop, true).length > 0;
+  };
+  let hover = false, px = 0, py = 0, pointerMoved = false, hs = 1, shown = true;
+  if (finePointer) addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; pointerMoved = true; }, { passive: true });
   addEventListener('click', e => {
-    if (hover && !e.target.closest('a, button, .deck')) ship();
+    if (shown && !e.target.closest('a, button, .deck') && (hover || overLaptop(e.clientX, e.clientY))) ship();
   });
 
-  let smx = 0, smy = 0;
+  // PERF: compile every shader (the deploy ring's too) and upload the screen texture now, while the loader is up,
+  // instead of stalling the first frames that show them
+  renderer.initTexture(code);
+  await Promise.race([renderer.compileAsync(scene, camera), new Promise(r => setTimeout(r, 3000))]);
+
+  let smx = 0, smy = 0, lastSig = 0;
+  // PERF: touch screens (and reduced motion) skip the idle bob and drift, so the scene only redraws while something
+  // moves and the GPU rests otherwise. Their first scroll also holds the 3D back for a moment: the browser rasters a
+  // lot of the page right then, and in testing a WebGL frame queued behind that work froze the whole page for ~0.25s.
+  const still = reduced || !finePointer;
+  let holdUntil = 0;
+  if (still) addEventListener('scroll', () => { holdUntil = performance.now() + 200; }, { once: true, passive: true });
   const easeOut = t => 1 - Math.pow(1 - t, 3);
   renderer.setAnimationLoop(time => {
     const fw = state.footW;
-    const active = hero.getBoundingClientRect().bottom > 0 || fw > 0;
-    canvas.style.visibility = active ? 'visible' : 'hidden';
+    // Portrait screens park the laptop below the bottom edge in the footer (see y below), so it isn't drawn there
+    const active = state.heroOn || (fw > 0 && !narrow());
+    if (active !== shown) {
+      shown = active;
+      canvas.style.visibility = active ? 'visible' : 'hidden';
+      redraw();
+    }
     if (!active) { if (hover) { hover = false; document.body.style.cursor = ''; } return; }
     smx += ((reduced ? 0 : mx) - smx) * 0.06;
     smy += ((reduced ? 0 : my) - smy) * 0.06;
+    hs += ((hover ? 1.045 : 1) - hs) * 0.12;
+
+    // PERF: draw at most ~60fps while the scene moves and ~30fps while it only idles (when `still`, only after a
+    // change). Redrawing on every frame of a 144Hz screen froze the page for ~0.25s each time a scroll started,
+    // and on phones every skipped draw leaves GPU time for the scrolling itself.
+    const sig = pose.x + pose.y * 3 + pose.s * 5 + pose.ry * 7 + pose.drop * 11 + pose.lid * 13 + pose.strip * 17
+      + pose.spin * 19 + pose.out * 23 + fw * 29 + smx * 31 + smy * 37 + hs * 41;
+    const moving = Math.abs(sig - lastSig) > 1e-4;
+    lastSig = sig;
+    if (moving) dirty = true;
+    if (time - lastDraw < (moving ? 1000 / 60 : 1000 / 30) * 0.8 || (still && !dirty) || time < holdUntil) return;
+    lastDraw = time;
+    dirty = false;
+
     const halfH = Math.tan(THREE.MathUtils.degToRad(15)) * DIST / camera.zoom;
     const halfW = halfH * camera.aspect;
 
@@ -1603,8 +1681,7 @@ async function initThree() {
     } else {
       x = pose.x; y = pose.y - pose.drop * 1.4; s = pose.s; ry = pose.ry;
     }
-    hs += ((hover ? 1.045 : 1) - hs) * 0.12;
-    rig.position.set(x * halfW, y * halfH + (reduced ? 0 : Math.sin(time / 1400) * 0.05), 0);
+    rig.position.set(x * halfW, y * halfH + (still ? 0 : Math.sin(time / 1400) * 0.05), 0);
     rig.scale.setScalar(s * hs);
     rig.rotation.set(0.14 + smy * 0.14, ry + smx * 0.5, 0);
     hinge.rotation.x = -(0.03 + easeOut(fw > 0 ? 1 : pose.lid) * 1.78);
@@ -1619,15 +1696,14 @@ async function initThree() {
         m.geometry.setDrawRange(0, Math.ceil(local * SEG) * 6);
       });
       reelMats.forEach(m => { m.opacity = 1 - pose.out; });
-      reelG.rotation.set(0.12, pose.spin + (reduced ? 0 : time * 0.00006), 0.14);
+      reelG.rotation.set(0.12, pose.spin + (still ? 0 : time * 0.00006), 0.14);
       reelG.scale.setScalar(1 + pose.out * 0.7);
       reelG.position.y = pose.out * 2.2;
     }
 
     if (pointerMoved || hover) {
       pointerMoved = false;
-      ray.setFromCamera(ndc, camera);
-      const hit = (fw === 0 || fw > 0.6) && ray.intersectObject(laptop, true).length > 0;
+      const hit = overLaptop(px, py);
       if (hit !== hover) { hover = hit; document.body.style.cursor = hit ? 'pointer' : ''; }
     }
     renderer.render(scene, camera);
