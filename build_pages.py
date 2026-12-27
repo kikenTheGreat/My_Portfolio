@@ -262,7 +262,7 @@ def item_list(cards_html: list[str], name: str) -> dict:
 
 # Projects ---------------------------------------------------------------
 # DERM AI / wedding carousel modals + Swiper + the open/close functions, copied from index.html
-_swiper_tag = '<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>'
+_swiper_tag = '<script src="https://unpkg.com/swiper@11.2.10/swiper-bundle.min.js"></script>'
 _modal_start = SRC.index("  <!-- DERM AI Carousel Modal -->")
 _fn_start = SRC.index("  <script>", SRC.index(_swiper_tag))
 _fn_end = SRC.index("</script>", _fn_start) + len("</script>")
@@ -293,7 +293,7 @@ projects = page(
     body=projects_body,
     schema_type="CollectionPage",
     extra_schema=[item_list(client + personal, f"Projects by {NAME}")],
-    extra_head='  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">\n',
+    extra_head='  <link rel="stylesheet" href="https://unpkg.com/swiper@11.2.10/swiper-bundle.min.css">\n',
     extra_end=carousels,
 )
 
