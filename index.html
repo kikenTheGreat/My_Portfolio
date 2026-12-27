@@ -1066,8 +1066,8 @@ const srcset = name => `${thumb(name, 'sm')} 560w, ${thumb(name)} 1000w`;
 const slug = p => p.img.replace(/\.\w+$/, '').toLowerCase();
 
 const PROJECTS = [
-  { img: 'wcg-dubai', name: 'World City Real Estate Dubai', kind: 'Real estate', stack: 'React · Supabase', state: 'live', url: 'https://worldcityrealestate.com/', text: 'Property listings and inquiry forms for the Dubai market.' },
   { img: 'hbt', name: 'Hot Bloom Theory', kind: 'E-commerce', stack: 'Shopify', state: 'live', url: 'https://hbtpeptides.com/', text: 'Peptide skincare store with ten signature collections and a research library.' },
+  { img: 'wcg-dubai', name: 'World City Real Estate Dubai', kind: 'Real estate', stack: 'React · Supabase', state: 'live', url: 'https://worldcityrealestate.com/', text: 'Property listings and inquiry forms for the Dubai market.', more: 'Built during my internship at Worldcity Real Estate with React, Node.js and Supabase.' },
   { img: 'manguiob-thumbnail', name: 'Manguiob Law Website', kind: 'Law', stack: 'SEO · GBP', state: 'live', url: 'https://manguioblaw-copy.vercel.app/', text: 'Boutique law office site with SEO and a Google Business Profile.' },
   { img: 'dilleen', name: 'Dilleen Dental', kind: 'Dental', stack: 'WordPress', state: 'live', url: 'https://dilleendental.com.au/', text: 'Services, team and online booking, built for local patients.' },
   { img: 'wcg-architect', name: 'World City Architect', kind: 'Architecture', stack: 'React · Supabase', state: 'live', url: 'https://worldcityarchitects.com/', text: 'Brand site for commercial, industrial and infrastructure projects.' },
@@ -1351,7 +1351,7 @@ $('.deck-next').addEventListener('click', nextCard);
       ${dep(feat, 0)}
       <div class="wk-tags"><span>Latest</span><span>/ ${feat.kind}</span><span>${feat.stack}</span></div>
       <h3>${feat.name}</h3>
-      <p>${feat.text} Built during my internship at Worldcity Real Estate with React, Node.js and Supabase.</p>
+      <p>${feat.text}${feat.more ? ' ' + feat.more : ''}</p>
       <div class="wk-act"><a class="btn" href="${feat.url}" target="_blank" rel="noopener"><span data-roll>Open production</span></a><span class="mono">200 OK</span></div>
     </div>`;
   $('.wk-grid').innerHTML = rest.map((p, i) => link(p, `
